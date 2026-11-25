@@ -1,0 +1,664 @@
+[
+  {
+    "id": 1,
+    "baslik": "Ratatouille",
+    "yil": 2007,
+    "sure": 111,
+    "turler": [
+      "Animasyon",
+      "Komedi",
+      "Aile"
+    ],
+    "yonetmen": "Brad Bird",
+    "puan": 81,
+    "ozet": "Paris'te yaþayan keskin koku ve tat duyusuna sahip Remy, sýradan bir fare olmanýn ötesinde usta bir þef olmayý hayal eder. Ünlü bir restoranýn mutfaðýnda sakar bulaþýkçý Linguini ile yollarý kesiþince, ikili gizli bir ortaklýkla yemek dünyasýnda büyük bir çýkýþ yakalar. Ancak mutfaktaki kurallar, önyargýlar ve seçici bir eleþtirmen iþlerini hiç de kolaylaþtýrmaz. Hayallerin nereden gelebileceðini gösteren sýcacýk ve keyifli bir macera sunar.",
+    "poster": "img/posterler/ratatouille.jpg",
+    "sahneler": [
+      "img/sahneler/ratatouille-1.jpg",
+      "img/sahneler/ratatouille-2.jpg",
+      "img/sahneler/ratatouille-3.jpg"
+    ],
+    "fragmanId": "NgsQoWmkVk4",
+    "oyuncular": [
+      {
+        "ad": "Patton Oswalt",
+        "rol": "Remy",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Patton_Oswalt"
+      },
+      {
+        "ad": "Lou Romano",
+        "rol": "Alfredo Linguini",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Lou_Romano"
+      },
+      {
+        "ad": "Janeane Garofalo",
+        "rol": "Colette Tatou",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Janeane_Garofalo"
+      },
+      {
+        "ad": "Peter O'Toole",
+        "rol": "Anton Ego",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Peter_O'Toole"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "baslik": "Buz Devri 2: Erime Baþlýyor",
+    "yil": 2006,
+    "sure": 91,
+    "turler": [
+      "Animasyon",
+      "Macera",
+      "Komedi"
+    ],
+    "yonetmen": "Carlos Saldanha",
+    "puan": 69,
+    "ozet": "Buz Devri sona ererken ýsýnan hava nedeniyle vadideki buz barajýnýn çatlamak üzere olduðu anlaþýlýr. Mamut Manny, tembel hayvan Sid ve kaplan Diego, kurtulmak için vadinin diðer ucundaki tekneye doðru zorlu bir yolculuða çýkar. Yol boyunca kendi türüne benzeyen Ellie ile tanýþan Manny, geçmiþi ve geleceðiyle ilgili yeni duygularla yüzleþir. Scrat ise meþe palamudunun peþinde yeni ve komik felaketlere sürüklenir.",
+    "poster": "img/posterler/buz-devri-2.jpg",
+    "sahneler": [
+      "img/sahneler/buz-devri-2-1.jpg",
+      "img/sahneler/buz-devri-2-2.jpg",
+      "img/sahneler/buz-devri-2-3.jpg"
+    ],
+    "fragmanId": "I8g9y8x4G2w",
+    "oyuncular": [
+      {
+        "ad": "Ray Romano",
+        "rol": "Manny",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Ray_Romano"
+      },
+      {
+        "ad": "John Leguizamo",
+        "rol": "Sid",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/John_Leguizamo"
+      },
+      {
+        "ad": "Denis Leary",
+        "rol": "Diego",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Denis_Leary"
+      },
+      {
+        "ad": "Queen Latifah",
+        "rol": "Ellie",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Queen_Latifah"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "baslik": "Arabalar",
+    "yil": 2006,
+    "sure": 117,
+    "turler": [
+      "Animasyon",
+      "Komedi",
+      "Spor"
+    ],
+    "yonetmen": "John Lasseter",
+    "puan": 73,
+    "ozet": "Hýzlý ve kibirli çaylak yarýþ arabasý Þimþek McQueen, Piston Kupasý finali için yola çýktýðýnda kendini Radiator Springs adlý sakin bir kasabada bulur. Asfaltý bozduðu için kasabada kalmak zorunda kalan McQueen, buradaki eski ve samimi karakterlerle dostluk kurar. Zamanla kazanmaktan daha önemli deðerler olduðunu fark eden genç yarýþçý, hayata bakýþýný deðiþtirir. Hem hýz tutkunlarýna hem de ailelere hitap eden duygusal bir büyüme hikayesidir.",
+    "poster": "img/posterler/arabalar.jpg",
+    "sahneler": [
+      "img/sahneler/arabalar-1.jpg",
+      "img/sahneler/arabalar-2.jpg",
+      "img/sahneler/arabalar-3.jpg"
+    ],
+    "fragmanId": "W_H7ZqgF7EU",
+    "oyuncular": [
+      {
+        "ad": "Owen Wilson",
+        "rol": "Þimþek McQueen",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Owen_Wilson"
+      },
+      {
+        "ad": "Paul Newman",
+        "rol": "Doc Hudson",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Paul_Newman"
+      },
+      {
+        "ad": "Bonnie Hunt",
+        "rol": "Sally Carrera",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Bonnie_Hunt"
+      },
+      {
+        "ad": "Larry the Cable Guy",
+        "rol": "Mater",
+        "resmiSayfa": "https://tr.wikipedia.org/wiki/Larry_the_Cable_Guy"
+      }
+    ]
+  },
+  
+    {
+      "id": 4,
+      "baslik": "Oyuncak Hikayesi",
+      "yil": 1995,
+      "sure": 81,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Komedi"
+      ],
+      "yonetmen": "John Lasseter",
+      "puan": 83,
+      "ozet": "Andy'nin en sevdiði kovboy oyuncaðý Woody, uzay korucusu Buzz Lightyear'ýn gelmesiyle yerini kaybetme endiþesine kapýlýr. Ýkili arasýndaki rekabet, yanlýþlýkla dýþarý düþmeleriyle birlikte hayatta kalma ve eve dönüþ mücadelesine dönüþür. Yol boyunca birbirlerinin deðerini anlayan ikili gerçek dostluðu keþfeder. Bilgisayar animasyonu tarihinin dönüm noktalarýndan biri olan sýcak bir klasik sunar.",
+      "poster": "img/posterler/oyuncak-hikayesi.jpg",
+      "sahneler": [
+        "img/sahneler/oyuncak-hikayesi-1.jpg",
+        "img/sahneler/oyuncak-hikayesi-2.jpg",
+        "img/sahneler/oyuncak-hikayesi-3.jpg"
+      ],
+      "fragmanId": "v-PverYWayE",
+      "oyuncular": [
+        {
+          "ad": "Tom Hanks",
+          "rol": "Woody",
+          "resmiSayfa": "https://tr.wikipedia.org/wiki/Tom_Hanks"
+        },
+        {
+          "ad": "Tim Allen",
+          "rol": "Buzz Lightyear",
+          "resmiSayfa": "https://tr.wikipedia.org/wiki/Tim_Allen"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "baslik": "WALL-E",
+      "yil": 2008,
+      "sure": 98,
+      "turler": [
+        "Animasyon",
+        "Bilim Kurgu",
+        "Aile"
+      ],
+      "yonetmen": "Andrew Stanton",
+      "puan": 84,
+      "ozet": "Ýnsanlýðýn terk ettiði Dünya'da yüzlerce yýldýr tek baþýna çöp toplayan küçük robot WALL-E, günün birinde keþif robotu EVE ile karþýlaþýr. Bulduðu küçük bir bitkiyi korumaya çalýþan WALL-E, EVE'nin ardýndan uzaydaki dev gemi Axiom'a doðru beklenmedik bir yolculuða çýkar. Konforun ve otomasyonun insanlarý nasýl pasifleþtirdiðini sorgularken duygu yüklü bir bað kurar. Az diyalogla güçlü bir mesaj veren etkileyici bir bilim kurgu animasyonudur.",
+      "poster": "img/posterler/wall-e.jpg",
+      "sahneler": [
+        "img/sahneler/wall-e-1.jpg",
+        "img/sahneler/wall-e-2.jpg",
+        "img/sahneler/wall-e-3.jpg"
+      ],
+      "fragmanId": "CZ1RnsYNVJM",
+      "oyuncular": [
+        {
+          "ad": "Ben Burtt",
+          "rol": "WALL-E",
+          "resmiSayfa": "https://tr.wikipedia.org/wiki/Ben_Burtt"
+        },
+        {
+          "ad": "Elissa Knight",
+          "rol": "EVE",
+          "resmiSayfa": "https://tr.wikipedia.org/wiki/Elissa_Knight"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "baslik": "Yukarý Bak",
+      "yil": 2009,
+      "sure": 96,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Dram"
+      ],
+      "yonetmen": "Pete Docter",
+      "puan": 83,
+      "ozet": "Eþini kaybettikten sonra içine kapanan yaþlý Carl Fredricksen, evine binlerce balon baðlayarak Güney Amerika'daki Cennet Þelaleleri'ne uçma hayalini gerçekleþtirir. Ancak kapýsýnda beliren meraklý izci Russell yolculuðu bambaþka bir yöne taþýr. Ýkili, egzotik doða ve beklenmedik tehlikeler arasýnda kuþaklarý aþan bir dostluk kurar. Hüzün, mizah ve macera dengesini ustalýkla kuran dokunaklý bir hikayedir.",
+      "poster": "img/posterler/yukari-bak.jpg",
+      "sahneler": [
+        "img/sahneler/yukari-bak-1.jpg",
+        "img/sahneler/yukari-bak-2.jpg",
+        "img/sahneler/yukari-bak-3.jpg"
+      ],
+      "fragmanId": "ORzLjZHBpZ0",
+      "oyuncular": [
+        {
+          "ad": "Ed Asner",
+          "rol": "Carl Fredricksen",
+          "resmiSayfa": "https://tr.wikipedia.org/wiki/Ed_Asner"
+        },
+        {
+          "ad": "Jordan Nagai",
+          "rol": "Russell",
+          "resmiSayfa": "https://tr.wikipedia.org/wiki/Jordan_Nagai"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "baslik": "Kayýp Balýk Nemo",
+      "yil": 2003,
+      "sure": 100,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Komedi"
+      ],
+      "yonetmen": "Andrew Stanton",
+      "puan": 82,
+      "ozet": "Aþýrý korumacý palyaço balýðý Marlin, oðlu Nemo'nun bir dalgýç tarafýndan yakalanmasý üzerine okyanusu aþan büyük bir arayýþa çýkar. Unutkan mavi tang balýðý Dory ile güçlerini birleþtiren Marlin, Sidney'e ulaþmaya çalýþýr. Bu sýrada Nemo da akvaryum arkadaþlarýyla birlikte kaçýþ planlarý yapar. Korkularýn üzerine gitmenin önemini anlatan akýcý bir okyanus macerasýdýr.",
+      "poster": "img/posterler/kayip-balik-nemo.jpg",
+      "sahneler": [],
+      "fragmanId": "2zLcrRBIfuA",
+      "oyuncular": []
+    },
+    {
+      "id": 8,
+      "baslik": "Sevimli Canavarlar",
+      "yil": 2001,
+      "sure": 92,
+      "turler": [
+        "Animasyon",
+        "Komedi",
+        "Aile"
+      ],
+      "yonetmen": "Pete Docter",
+      "puan": 81,
+      "ozet": "Canavarlar Þehri'nin enerji kaynaðý, çocuklarýn gece çýðlýklarýndan elde edilmektedir. En baþarýlý korkutucu Sulley ve yardýmcýsý Mike, odaya sýzan küçük kýz çocuðu Boo ile karþýlaþýnca düzenleri altüst olur. Boo'nun zehirli olmadýðýný ve aslýnda komik olduðunu keþfeden ikili, onu evine geri götürmeye çalýþýr. Yaratýcý dünyasý ve sýcak karakterleriyle sevilen bir aile komedisidir.",
+      "poster": "img/posterler/sevimli-canavarlar.jpg",
+      "sahneler": [],
+      "fragmanId": "cvOQeSQKoz4",
+      "oyuncular": []
+    },
+    {
+      "id": 9,
+      "baslik": "Ýnanýlmaz Aile",
+      "yil": 2004,
+      "sure": 115,
+      "turler": [
+        "Animasyon",
+        "Aksiyon",
+        "Macera"
+      ],
+      "yonetmen": "Brad Bird",
+      "puan": 80,
+      "ozet": "Süper güçlerini gizleyerek sýradan bir hayat sürmeye zorlanan Parr ailesi, gizli bir görev çaðrýsýyla yeniden aksiyonun içine çekilir. Baba Bob'un eski bir hayranýnýn kurduðu tehlikeli tuzak, tüm ailenin birlikte hareket etmesini gerektirir. Ev içi aile dinamikleri ile süper kahraman temposu keyifli bir uyum yakalar. Hem aksiyon hem de aile içi dayanýþma temasýný öne çýkarýr.",
+      "poster": "img/posterler/inanilmaz-aile.jpg",
+      "sahneler": [],
+      "fragmanId": "eZbzbC9285I",
+      "oyuncular": []
+    },
+    {
+      "id": 10,
+      "baslik": "Shrek",
+      "yil": 2001,
+      "sure": 90,
+      "turler": [
+        "Animasyon",
+        "Komedi",
+        "Fantastik"
+      ],
+      "yonetmen": "Andrew Adamson",
+      "puan": 79,
+      "ozet": "Bataklýðýnda yalnýz yaþamayý seven yeþil dev Shrek, peri masalý yaratýklarýnýn alanýný istila etmesi üzerine Lord Farquaad ile anlaþma yapar. Prenses Fiona'yý kurtarma görevini üstlenen Shrek'e geveze Eþek eþlik eder. Klasik masal kalýplarýný ters yüz eden hikaye, göründüðü gibi olmayan karakterlerle ilerler. Eðlenceli göndermeleri ve samimi tonuyla modern animasyon klasikleri arasýndadýr.",
+      "poster": "img/posterler/shrek.jpg",
+      "sahneler": [],
+      "fragmanId": "CwXOrxPVBJk",
+      "oyuncular": []
+    },
+    {
+      "id": 11,
+      "baslik": "Kung Fu Panda",
+      "yil": 2008,
+      "sure": 92,
+      "turler": [
+        "Animasyon",
+        "Aksiyon",
+        "Komedi"
+      ],
+      "yonetmen": "Mark Osborne",
+      "puan": 76,
+      "ozet": "Eriþte dükkanýnda çalýþan sakar ve obur panda Po, beklenmedik bir þekilde Ejderha Savaþçýsý seçilir. Usta Shifu ve Beþli'nin ilk baþta kuþkuyla yaklaþtýðý Po, kendi tarzýný bularak potansiyelini ortaya çýkarýr. Tehlikeli Tai Lung'un kaçýþý ise bu eðitimi gerçek bir sýnava dönüþtürür. Kendine inanmanýn ve özgün olmanýn gücünü eðlenceli dövüþ koreografileriyle iþler.",
+      "poster": "img/posterler/kung-fu-panda.jpg",
+      "sahneler": [],
+      "fragmanId": "PXi3dd6erEY",
+      "oyuncular": []
+    },
+    {
+      "id": 12,
+      "baslik": "Ejderhaný Nasýl Eðitirsin",
+      "yil": 2010,
+      "sure": 98,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Fantastik"
+      ],
+      "yonetmen": "Dean DeBlois",
+      "puan": 81,
+      "ozet": "Ejderhalarla savaþmanýn yaþam biçimi olduðu bir Viking köyünde yaþayan Hýçkýdýk, fiziksel olarak akranlarýndan geri kalýr. Yaraladýðý nadir bir Gece Öfkesi ejderhasýný öldürmek yerine onunla arkadaþlýk kurar. Diþsiz adýný verdiði bu ejderha sayesinde Vikinglerin ejderhalara bakýþý kökten deðiþir. Uçuþ sahneleri ve empati temasýyla öne çýkan güçlü bir serüvendir.",
+      "poster": "img/posterler/ejderhani-nasil-egitirsin.jpg",
+      "sahneler": [],
+      "fragmanId": "oKiYuIsPxik",
+      "oyuncular": []
+    },
+    {
+      "id": 13,
+      "baslik": "Ruhlarýn Kaçýþý",
+      "yil": 2001,
+      "sure": 125,
+      "turler": [
+        "Animasyon",
+        "Fantastik",
+        "Macera"
+      ],
+      "yonetmen": "Hayao Miyazaki",
+      "puan": 86,
+      "ozet": "Yeni evine taþýnýrken gizemli bir tünele giren küçük Chihiro, ruhlarýn ve doðaüstü varlýklarýn iþlettiði bir hamama sürüklenir. Domuza dönüþen ailesini kurtarmak için hamamda çalýþmak zorunda kalýr. Zorlu görevler ve sýra dýþý karakterler arasýnda kendi adýný ve kimliðini koruma mücadelesi verir. Büyümeyi, cesareti ve doðaya saygýyý iþleyen baþyapýt niteliðinde bir animedir.",
+      "poster": "img/posterler/ruhlarin-kacisi.jpg",
+      "sahneler": [],
+      "fragmanId": "ByXuk9QqQkk",
+      "oyuncular": []
+    },
+    {
+      "id": 14,
+      "baslik": "Coco",
+      "yil": 2017,
+      "sure": 105,
+      "turler": [
+        "Animasyon",
+        "Müzik",
+        "Aile"
+      ],
+      "yonetmen": "Lee Unkrich",
+      "puan": 84,
+      "ozet": "Müziðin nesillerdir yasaklandýðý bir ailede yetiþen Miguel, gitar çalma tutkusunun peþinden gider. Ölüler Günü sýrasýnda kendini renkli ve hareketli Ölüler Diyarý'nda bulur. Ailesinin geçmiþindeki sýrlarý çözmek için sevimli rehberi Héctor ile birlikte yolculuða çýkar. Aile baðlarýnýn ve hatýrlanmanýn anlamýný müzik eþliðinde anlatan duygusal bir yapýmdýr.",
+      "poster": "img/posterler/coco.jpg",
+      "sahneler": [],
+      "fragmanId": "xlnPHQ3cxb8",
+      "oyuncular": []
+    },
+    {
+      "id": 15,
+      "baslik": "Ters Yüz",
+      "yil": 2015,
+      "sure": 95,
+      "turler": [
+        "Animasyon",
+        "Komedi",
+        "Dram"
+      ],
+      "yonetmen": "Pete Docter",
+      "puan": 81,
+      "ozet": "Küçük Riley'nin zihnindeki kontrol merkezinde Neþe, Üzüntü, Korku, Öfke ve Tiksinti duygularý ona yol gösterir. Ailesinin San Francisco'ya taþýnmasýyla yaþanan uyum süreci, zihindeki dengeleri sarsar. Neþe ve Üzüntü'nün ana kumandadan uzaklaþmasý Riley'nin iç dünyasýnda kriz yaratýr. Duygularýn her birinin saðlýklý geliþimdeki yerini yaratýcý bir metaforla sunar.",
+      "poster": "img/posterler/ters-yuz.jpg",
+      "sahneler": [],
+      "fragmanId": "seMtg0d8Aoo",
+      "oyuncular": []
+    },
+    {
+      "id": 16,
+      "baslik": "Zootropolis: Hayvanlar Þehri",
+      "yil": 2016,
+      "sure": 108,
+      "turler": [
+        "Animasyon",
+        "Polisiye",
+        "Komedi"
+      ],
+      "yonetmen": "Byron Howard",
+      "puan": 80,
+      "ozet": "Avcý ve av hayvanlarýnýn bir arada yaþadýðý modern metropol Zootropolis'te, tavþan Judy Hopps ilk polis memuru olur. Kendini kanýtlamak isteyen Judy, gizemli kayýp vakalarýný çözmek için kurnaz tilki Nick Wilde ile iþ birliði yapar. Ýkili, þehri tehdit eden daha büyük bir komployu ortaya çýkarýr. Ön yargýlar ve toplumsal kalýplar üzerine zekice kurgulanmýþ bir dedektiflik hikayesidir.",
+      "poster": "img/posterler/zootropolis.jpg",
+      "sahneler": [],
+      "fragmanId": "jWM0ct-OLsM",
+      "oyuncular": []
+    },
+    {
+      "id": 17,
+      "baslik": "Aslan Kral",
+      "yil": 1994,
+      "sure": 88,
+      "turler": [
+        "Animasyon",
+        "Dram",
+        "Macera"
+      ],
+      "yonetmen": "Roger Allers",
+      "puan": 85,
+      "ozet": "Gurur Kayasý'nýn kralý Mufasa'nýn oðlu küçük aslan Simba, tahtýn doðal varisidir. Amcasý Scar'ýn kurduðu hain plan sonucu babasýný kaybeden Simba, suçlulukla sürgüne kaçar. Yeni dostlarý Timon ve Pumbaa ile kaygýsýz bir yaþam sürse de sorumluluklarýndan kaçamayacaðýný anlar. Krallýðýný ve kimliðini geri almak için eve dönüþ mücadelesi verir.",
+      "poster": "img/posterler/aslan-kral.jpg",
+      "sahneler": [],
+      "fragmanId": "4sj1MT0oLCA",
+      "oyuncular": []
+    },
+    {
+      "id": 18,
+      "baslik": "Buz Devri",
+      "yil": 2002,
+      "sure": 81,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Komedi"
+      ],
+      "yonetmen": "Chris Wedge",
+      "puan": 75,
+      "ozet": "Buz çaðýnýn baþlangýcýnda güneye göç eden hayvanlarýn arasýnda yalnýz mamut Manny, geveze Sid ve kurnaz Diego yer alýr. Bulduklarý insan bebeðini ailesine ulaþtýrmak için birlikte yola koyulurlar. Farklý doðalarýna raðmen birbirlerine güvenmeyi öðrenen üçlü, zorlu doða koþullarýna karþý koyar. Serinin ilk filmi olarak sade ve eðlenceli bir yol hikayesi sunar.",
+      "poster": "img/posterler/buz-devri.jpg",
+      "sahneler": [],
+      "fragmanId": "i43tannaYps",
+      "oyuncular": []
+    },
+    {
+      "id": 19,
+      "baslik": "Madagaskar",
+      "yil": 2005,
+      "sure": 86,
+      "turler": [
+        "Animasyon",
+        "Komedi",
+        "Macera"
+      ],
+      "yonetmen": "Eric Darnell",
+      "puan": 69,
+      "ozet": "New York Merkez Hayvanat Bahçesi'nde konforlu bir hayat süren dört yakýn dost, kaçýþ planý sýrasýnda okyanusa düþer. Kendilerini vahþi ve beklenmedik kurallara sahip Madagaskar adasýnda bulurlar. Þehir hayatýna alýþkýn hayvanlar için doðada hayatta kalmak komik sýnavlara dönüþür. Renkli karakterleri ve hýzlý temposuyla keyifli bir macera komedisidir.",
+      "poster": "img/posterler/madagaskar.jpg",
+      "sahneler": [],
+      "fragmanId": "fq5zUWpGPXF",
+      "oyuncular": []
+    },
+    {
+      "id": 20,
+      "baslik": "Kayýp Köpek",
+      "yil": 2018,
+      "sure": 101,
+      "turler": [
+        "Animasyon",
+        "Bilim Kurgu",
+        "Macera"
+      ],
+      "yonetmen": "Wes Anderson",
+      "puan": 78,
+      "ozet": "Köpek gribi salgýný nedeniyle tüm köpeklerin Çöp Adasý'na sürüldüðü yakýn gelecekte, küçük Atari kayýp köpeði Spots'u aramak için adaya uçar. Ona adadaki beþ sadýk köpek rehberlik eder ve birlikte zorlu bir arayýþa girerler. Ýnsan ve köpek arasýndaki baðý özgün bir stop-motion estetiðiyle iþler. Görsel tarzý ve kuru mizahýyla dikkat çeken özel bir yapýmdýr.",
+      "poster": "img/posterler/kayip-kopek.jpg",
+      "sahneler": [],
+      "fragmanId": "dt__k6y3Mbo",
+      "oyuncular": []
+    },
+    {
+      "id": 21,
+      "baslik": "Örümcek-Adam: Örümcek Evreninde",
+      "yil": 2018,
+      "sure": 117,
+      "turler": [
+        "Animasyon",
+        "Aksiyon",
+        "Bilim Kurgu"
+      ],
+      "yonetmen": "Bob Persichetti",
+      "puan": 84,
+      "ozet": "Brooklyn'li genç Miles Morales, radyoaktif bir örümcek tarafýndan ýsýrýldýktan sonra yeni yetenekler kazanýr. Farklý boyutlardan gelen diðer Örümcek-Adamlarla karþýlaþmasý, çoklu evreni kurtarma mücadelesini baþlatýr. Çizgi roman panellerini andýran dinamik görselliðiyle animasyon dilini yeniler. Kendi kahramanlýk yolunu bulmaya çalýþan genç bir çocuðun büyüme hikayesidir.",
+      "poster": "img/posterler/orumcek-adam-orumcek-evreninde.jpg",
+      "sahneler": [],
+      "fragmanId": "g4HGRpyxjkL",
+      "oyuncular": []
+    },
+    {
+      "id": 22,
+      "baslik": "Lego Filmi",
+      "yil": 2014,
+      "sure": 100,
+      "turler": [
+        "Animasyon",
+        "Komedi",
+        "Macera"
+      ],
+      "yonetmen": "Phil Lord",
+      "puan": 77,
+      "ozet": "Talimatlara harfiyen uyan sýradan inþaat iþçisi Emmet, yanlýþlýkla özel bir parça bulunca büyük bir maceranýn merkezine düþer. Kötü Lord Ýþ'in planlarýný durdurmak için usta inþaatçýlarla birlikte yola çýkar. Hýzlý þakalar ve yaratýcý kurgu, hikayeyi katmanlý bir noktaya taþýr. Hayal gücü ile kurallar arasýndaki gerilimi enerjik bir dille anlatýr.",
+      "poster": "img/posterler/lego-filmi.jpg",
+      "sahneler": [],
+      "fragmanId": "fZ_JOBdFNh8",
+      "oyuncular": []
+    },
+    {
+      "id": 23,
+      "baslik": "Moana",
+      "yil": 2016,
+      "sure": 107,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Müzik"
+      ],
+      "yonetmen": "Ron Clements",
+      "puan": 76,
+      "ozet": "Adasýný tehdit eden karanlýk yayýlmayý durdurmak isteyen genç Moana, okyanusa açýlmaya karar verir. Kalbi Te Fiti'yi yerine koymak için yarý tanrý Maui'nin yardýmýný almasý gerekir. Ýkili, tehlikeli deniz yaratýklarý ve kendi içsel sýnavlarýyla karþýlaþýr. Kendi sesini dinleyerek köklere dönüþü anlatan canlý bir deniz serüvenidir.",
+      "poster": "img/posterler/moana.jpg",
+      "sahneler": [],
+      "fragmanId": "LK3qX64iB5E",
+      "oyuncular": []
+    },
+    {
+      "id": 24,
+      "baslik": "Kýrmýzý Panda",
+      "yil": 2022,
+      "sure": 100,
+      "turler": [
+        "Animasyon",
+        "Komedi",
+        "Aile"
+      ],
+      "yonetmen": "Domee Shi",
+      "puan": 70,
+      "ozet": "On üç yaþýndaki Meilin Lee, annesinin beklentilerini karþýlamaya çalýþýrken heyecanlandýðýnda dev bir kýrmýzý pandaya dönüþür. Bu durum, ergenlik karmaþasýný hem komik hem de duygusal bir boyuta taþýr. Arkadaþlarýyla kurduðu bað ve aile içi iliþkiler hikaye boyunca sýnanýr. Kendi kimliðini kabullenme sürecini samimi ve renkli biçimde iþler.",
+      "poster": "img/posterler/kirmizi-panda.jpg",
+      "sahneler": [],
+      "fragmanId": "XdKzUwSBhRg",
+      "oyuncular": []
+    },
+    {
+      "id": 25,
+      "baslik": "Rango",
+      "yil": 2011,
+      "sure": 107,
+      "turler": [
+        "Animasyon",
+        "Western",
+        "Komedi"
+      ],
+      "yonetmen": "Gore Verbinski",
+      "puan": 72,
+      "ozet": "Teraryumunda tek baþýna dramatik sahneler oynayan bukalemun, kazara Çamur kasabasýna düþer. Kendini cesur bir kahraman olarak tanýtan bu karakter, bir anda kasabanýn yeni þerifi ilan edilir. Su sýkýntýsý ve kasaba entrikalarý arasýnda gerçek cesaretle yüzleþmek zorunda kalýr. Klasik western filmlerine göndermeler yapan sýra dýþý bir animasyondur.",
+      "poster": "img/posterler/rango.jpg",
+      "sahneler": [],
+      "fragmanId": "k-OSh6ag3-s",
+      "oyuncular": []
+    },
+    {
+      "id": 26,
+      "baslik": "Kubo ve Sihirli Telleri",
+      "yil": 2016,
+      "sure": 101,
+      "turler": [
+        "Animasyon",
+        "Fantastik",
+        "Macera"
+      ],
+      "yonetmen": "Travis Knight",
+      "puan": 78,
+      "ozet": "Kýyý köyünde annesine bakan zeki ve iyi kalpli Kubo, shamisen çalarak kaðýttan hikayeler anlatýr. Geçmiþten gelen bir ruhun ortaya çýkmasýyla güvenli dünyasý bozulur ve kaçmak zorunda kalýr. Babasýnýn efsanevi zýrhýný bulmak için Maymun ve Böcek ile destansý bir yolculuða çýkar. Mitolojik atmosferi ve stop-motion iþçiliðiyle öne çýkan etkileyici bir yapýmdýr.",
+      "poster": "img/posterler/kubo-ve-sihirli-telleri.jpg",
+      "sahneler": [],
+      "fragmanId": "p4-6fWuhgr8",
+      "oyuncular": []
+    },
+    {
+      "id": 27,
+      "baslik": "Prenses Mononoke",
+      "yil": 1997,
+      "sure": 134,
+      "turler": [
+        "Animasyon",
+        "Fantastik",
+        "Macera"
+      ],
+      "yonetmen": "Hayao Miyazaki",
+      "puan": 84,
+      "ozet": "Köyünü korurken lanetlenen genç Ashitaka, þifa aramak için batýdaki ormanlara doðru yola çýkar. Burada demir madeni iþletmesi ile ormanýn ruhani koruyucularý arasýndaki çatýþmanýn ortasýnda kalýr. Kurtlar tarafýndan büyütülen San ile tanýþmasý, iki taraf arasýndaki gerilimi derinleþtirir. Doða ve sanayi çatýþmasýný siyah-beyaz yargýlar olmadan ele alan güçlü bir hikayedir.",
+      "poster": "img/posterler/prenses-mononoke.jpg",
+      "sahneler": [],
+      "fragmanId": "4OiVM9oOUVg",
+      "oyuncular": []
+    },
+    {
+      "id": 28,
+      "baslik": "Bay Peabody ve Meraklý Sherman",
+      "yil": 2014,
+      "sure": 92,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Komedi"
+      ],
+      "yonetmen": "Rob Minkoff",
+      "puan": 68,
+      "ozet": "Dahi köpek Bay Peabody, evlat edindiði Sherman'ý eðitmek için kendi icat ettiði zaman makinesini kullanýr. Tarih boyunca yapýlan bu yolculuklar, Sherman'ýn okulda kurallarý çiðnemesiyle karmaþýk bir hal alýr. Zaman çizgisinde açýlan gedikleri kapatmak için tarihsel figürlerle karþýlaþýrlar. Eðlenceli tarih göndermeleriyle tempolu bir aile macerasý sunar.",
+      "poster": "img/posterler/bay-peabody-ve-merakli-sherman.jpg",
+      "sahneler": [],
+      "fragmanId": "a1S8L5k3I2M",
+      "oyuncular": []
+    },
+    {
+      "id": 29,
+      "baslik": "Çizmeli Kedi",
+      "yil": 2011,
+      "sure": 90,
+      "turler": [
+        "Animasyon",
+        "Macera",
+        "Komedi"
+      ],
+      "yonetmen": "Chris Miller",
+      "puan": 66,
+      "ozet": "Kanun kaçaðý Çizmeli Kedi, efsanevi altýn yumurtlayan kazý ele geçirmek için eski dostu Humpty Dumpty ile bir araya gelir. Onlara cesur sokak kedisi Kitty Yumuþakpençe de katýlýr. Geçmiþteki kýrgýnlýklar ve ihanetler, bu macerayý kiþisel bir hesaplaþmaya dönüþtürür. Hareketli aksiyon sahneleri ve mizahi diliyle eðlenceli bir yan hikayedir.",
+      "poster": "img/posterler/cizmeli-kedi.jpg",
+      "sahneler": [],
+      "fragmanId": "55wR4c0_7pM",
+      "oyuncular": []
+    },
+    {
+      "id": 30,
+      "baslik": "Kayýp Prenses",
+      "yil": 2010,
+      "sure": 100,
+      "turler": [
+        "Animasyon",
+        "Müzik",
+        "Macera"
+      ],
+      "yonetmen": "Nathan Greno",
+      "puan": 77,
+      "ozet": "Yüksek bir kulede büyüyen ve altýn saçlarýyla bilinen Rapunzel, dýþ dünyayý görme hayaliyle kulesinden ayrýlýr. Ona, kuleye sýðýnan çapkýn hýrsýz Flynn Rider rehberlik eder. Yolculuk boyunca kendi geçmiþine dair ipuçlarý keþfeden ikili, beklenmedik dostluklar kurar. Masalsý atmosferi ve enerjik anlatýmýyla sýcak bir macera sunar.",
+      "poster": "img/posterler/kayip-prenses.jpg",
+      "sahneler": [],
+      "fragmanId": "jeo3an2MJL8",
+      "oyuncular": []
+    }
+  
+]
