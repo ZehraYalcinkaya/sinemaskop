@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Film Detayı | Sinemaskop</title>
+    <meta
+      name="description"
+      content="Sinemaskop'ta film detaylarını keşfedin. Film hakkında bilgi, puan, sahneler, oyuncular ve fragmanı keşfedin."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <a href="index.html">Anasayfa</a>
+        <button aria-label="Menüyü aç" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="films.html">Filmler</a></li>
+          <li><a href="favorites.html">Favorilerim</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+
+        <button class="sign-in">Giriş</button>
+        <button class="sign-up">Kayıt Ol</button>
+
+        <button class="theme">Tema</button>
+      </nav>
+    </header>
+    <main>
+      <p id="loading">Film detayları yükleniyor...</p>
+      <p id="error-message" hidden>
+        Film detayları yüklenirken bir hata oluştu ya da bulunamadı. Lütfen daha
+        sonra tekrar deneyin.
+      </p>
+
+      <article class="film-detail">
+        <figure class="film-poster">
+          <figcaption id="poster-caption"></figcaption>
+        </figure>
+
+        <div class="film-info">
+          <h1 id="film-title"></h1>
+          <p id="film-meta"></p>
+
+          <div class="film-score">
+            <span id="score-value"></span>
+            <div id="rose-container"></div>
+          </div>
+
+          <h2>Özet</h2>
+          <p id="film-summary"></p>
+
+          <div class="film-actions">
+            <button type="button" id="like-button">Beğen</button>
+            <button type="button" id="watchlist-button">Listeme ekle</button>
+            <button type="button" id="recommend-button">Arkadaşa öner</button>
+          </div>
+        </div>
+      </article>
+
+      <section>
+        <h2>Sahnelerden Kareler</h2>
+        <div id="scenes-list"></div>
+      </section>
+      <section>
+        <h2>Oyuncular</h2>
+        <div id="cast-list"></div>
+      </section>
+      <section>
+        <h2>Fragman</h2>
+        <div id="trailer-container"></div>
+      </section>
+      <section>
+        <h2>Benzer Filmler</h2>
+        <div id="similar-films"></div>
+      </section>
+    </main>
+
+    <dialog id="recommend-dialog">
+      <form id="recommend-form" novalidate>
+        <h2>Arkadaşına Öner</h2>
+        <p id="recommend-film-name"></p>
+
+        <div>
+          <label for="friend-email-1">1. arkadaşın e-postası</label>
+          <input
+            type="email"
+            id="friend-email-1"
+            name="friendEmail1"
+            required
+          />
+          <span class="error" id="error-friend-1"></span>
+        </div>
+        <div>
+          <label for="friend-email-2">2. arkadaşın e-postası</label>
+          <input type="email" id="friend-email-2" name="friendEmail2" />
+          <span class="error" id="error-friend-2"></span>
+        </div>
+        <div>
+          <label for="friend-email-3">3. arkadaşın e-postası</label>
+          <input type="email" id="friend-email-3" name="friendEmail3" />
+          <span class="error" id="error-friend-3"></span>
+        </div>
+
+        <div>
+          <label for="recommend-message">Mesajın (isteğe bağlı)</label>
+          <textarea
+            id="recommend-message"
+            name="message"
+            rows="4"
+            maxlength="300"
+          ></textarea>
+          <span class="error" id="error-message-recommend"></span>
+        </div>
+
+        <button type="submit">Gönder</button>
+        <button type="button" id="close-recommend">Kapat</button>
+      </form>
+    </dialog>
+
+    <footer>
+      <section>
+        <h3>Keşfet</h3>
+        <ul>
+          <li><a href="films.html">Filmler</a></li>
+          <li><a href="genres.html">Türler</a></li>
+          <li><a href="favorites.html">Favorilerim</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Hakkımızda</h3>
+        <ul>
+          <li><a href="#">Hakkımızda</a></li>
+          <li><a href="#">Kariyer</a></li>
+          <li><a href="#">Basın</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>İletişim</h3>
+        <ul>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </section>
+
+      <p class="telif">Telif hakkı © 2026 Sinemaskop. Tüm hakları saklıdır.</p>
+    </footer>
+    <dialog id="giris-dialog"></dialog>
+    <script src="js/script.js"></script>
+  </body>
+</html>
