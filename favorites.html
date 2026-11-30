@@ -6,7 +6,8 @@
     <title>Favorilerim | Sinemaskop</title>
     <meta
       name="description"
-      content="Sinemaskop'ta beğendiğin ve izlemek istediğin filmleri tek yerde gör."/>
+      content="Sinemaskop'ta beğendiğin ve izlemek istediğin filmleri tek yerde gör."
+    />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
 
@@ -18,7 +19,7 @@
         <ul>
           <li><a href="films.html">Filmler</a></li>
           <li><a href="genres.html">Türler</a></li>
-          <li><a href="favorites.html" aria-current ="page">Favorilerim</a></li>
+          <li><a href="favorites.html" aria-current="page">Favorilerim</a></li>
           <li><a href="contact.html">İletişim</a></li>
         </ul>
 
@@ -29,53 +30,28 @@
       </nav>
     </header>
     <main>
-      <p id="loading">Film detayları yükleniyor...</p>
-      <p id="error-message" hidden>
-        Film detayları yüklenirken bir hata oluştu ya da bulunamadı. Lütfen daha
-        sonra tekrar deneyin.
+      <section class="page-header">
+        <h1>Favorilerim</h1>
+        <p id="favorite-count">Favori bulunmuyor.</p>
+      </section>
+
+      <div class="tabs">
+        <button type="button" id="tab-favorites" aria-pressed="true">
+          Favoriler
+        </button>
+        <button type="button" id="tab-watchlist" aria-pressed="false">
+          İzleme listem
+        </button>
+      </div>
+
+      <!-- kart alanı -->
+
+      <div id="favorite-list"></div>
+      <!--createElement fonk ile doldurulacak -->
+
+      <p id="empty-favorites" hidden>
+        Henüz hiç film eklemedin. <a href="films.html">Filmlere göz at</a>
       </p>
-
-      <article class="film-detail">
-        <figure class="film-poster">
-          <figcaption id="poster-caption"></figcaption>
-        </figure>
-
-        <div class="film-info">
-          <h1 id="film-title"></h1>
-          <p id="film-meta"></p>
-
-          <div class="film-score">
-            <span id="score-value"></span>
-            <div id="rose-container"></div>
-          </div>
-
-          <h2>Özet</h2>
-          <p id="film-summary"></p>
-
-          <div class="film-actions">
-            <button type="button" id="like-button">Beğen</button>
-            <button type="button" id="watchlist-button">Listeme ekle</button>
-            <button type="button" id="recommend-button">Arkadaşa öner</button>
-          </div>
-        </div>
-      </article>
-
-      <section>
-        <h2>Sahnelerden Kareler</h2>
-        <div id="scenes-list"></div>
-      </section>
-      <section>
-        <h2>Oyuncular</h2>
-        <div id="cast-list"></div>
-      </section>
-      <section>
-        <h2>Fragman</h2>
-        <div id="trailer-container"></div>
-      </section>
-      <section>
-        <h2>Benzer Filmler</h2>
-        <div id="similar-films"></div>
-      </section>
     </main>
 
     <dialog id="recommend-dialog">

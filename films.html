@@ -11,9 +11,6 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
 
-  <!-- js de kullanacağım id listesi : favorite-count, tab-favorites, tab-watchlist, favorite-list, empty-favorites
-   -->
-
   <body>
     <header>
       <nav>
@@ -34,26 +31,62 @@
     </header>
     <main>
       <section class="page-header">
-        <h1>Favorilerim</h1>
-        <p id="favorite-count">Favori bulunmuyor.</p>
+        <h1>Tüm Filmler</h1>
+        <p id="result-count">Toplam 0 film listeleniyor</p>
       </section>
 
-      <div class = "tabs">
-        <button type="button" id="tab-favorites" aria-pressed="true">Favoriler</button>
-        <button type="button" id="tab-watchlist" aria-pressed="false">İzleme listem</button>
+      <!-- Filtreleme ve Arama Formu -->
+      <section aria-label="Film Filtreleri">
+        <form id="filter-form">
+          <div>
+            <label for="search-input">Film Ara:</label>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              placeholder="Film adı yazın..."
+            />
+          </div>
+
+          <div>
+            <label for="genre-select">Tür:</label>
+            <select id="genre-select" name="genre">
+              <option value="">Tüm Türler</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sort-select">Sırala:</label>
+            <select id="sort-select" name="sort">
+              <option value="newest">En Yeni</option>
+              <option value="oldest">En Eski</option>
+              <option value="rating">Puana Göre (Yüksekten Düşüğe)</option>
+              <option value="title-asc">İsme Göre (A-Z)</option>
+            </select>
+          </div>
+
+          <button type="button" id="clear-filters">Temizle</button>
+        </form>
+      </section>
+
+      <!-- Durum Mesajları -->
+      <div class="status-messages" aria-live="polite">
+        <p id="loading">Filmler yükleniyor...</p>
+        <p id="error-message" hidden>
+          Filmler yüklenirken bir hata oluştu. Lütfen tekrar deneyin.
+        </p>
+        <p id="empty-result" hidden>
+          Arama kriterlerinize uygun film bulunamadı.
+        </p>
       </div>
 
+      <!-- Film Kartlarının Ekleneceği Alan -->
+      <div id="film-list"></div>
 
-      <!-- kart alanı -->
-
-      <div  id="favorite-list"></div> <!--createElement fonk ile doldurulacak -->
-
-
-      <p id="empty-favorites" hidden>
-        Henüz hiç film eklemedin. <a href="films.html">Filmlere göz at</a>
-      </p>
-
-      
+      <!-- Daha Fazla Yükle Butonu -->
+      <div class="pagination-actions">
+        <button type="button" id="load-more-btn">Daha Fazla Yükle</button>
+      </div>
     </main>
 
     <footer>
