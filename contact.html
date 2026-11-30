@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>İletişim | Sinemaskop</title>
+    <meta
+      name="description"
+      content="Sinemaskop ile iletişime geç: öneri, hata bildirimi ve iş birliği için bize yaz."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+
+  <!-- js için id listesi : contact-form, contact-name, contact-email, contact-subject, contact-message, error-name, error-email, error-subject, error-message, success-message-->
+
+  <body>
+    <header>
+      <nav>
+        <a href="index.html">Anasayfa</a>
+        <button aria-label="Menüyü aç" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="films.html">Filmler</a></li>
+          <li><a href="genres.html">Türler</a></li>
+          <li><a href="favorites.html">Favorilerim</a></li>
+          <li><a href="contact.html" aria-current="page">İletişim</a></li>
+        </ul>
+
+        <button class="sign-in">Giriş</button>
+        <button class="sign-up">Kayıt Ol</button>
+
+        <button class="theme">Tema</button>
+      </nav>
+    </header>
+    <main>
+      <section class="page-header">
+        <h1>Bize Ulaş</h1>
+        <p>
+          Önerilerini, hata bildirimlerini ya da iş birliği tekliflerini yaz.
+        </p>
+      </section>
+
+      <!-- Form alanı -->
+
+      <section>
+        <h2>İletişim Formu</h2>
+        <form id="contact-form" novalidate>
+          <!-- tarayıcının hata balonunu kapatır kendimizinkini yazarız.-->
+          <div>
+            <label for="contact-name">Ad Soyad</label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              required
+              minlength="2"
+              autocomplete="name"
+            />
+            <span class="error" id="error-name"></span>
+          </div>
+
+
+          <!--E posta alanı-->
+          <div>
+            <label for="contact-email">E-posta</label>
+            <input type="email" id="contact-email" name="email" required autocomplete="email">
+            <span class="error" id="error-email"></span>
+          </div>
+
+          <div>
+            <label for="contact-subject">Konu</label>
+            <select id="contact-subject" name="subject" required>
+              <option value="">Konu seçin</option>  <!-- required boş değeri seçilmemiş sayar -->
+              <option value="suggestion">Öneri</option>
+              <option value="bug">Hata bildirimi</option>
+              <option value="collabration">İş birliği</option>
+              <option value="other">Diğer</option>
+            </select>
+            <span class="error" id="error-subject"></span>
+          </div>
+
+          <div>
+            <label for="contact-message">Mesaj</label>
+            <textarea id="contact-message" name="message" rows="6" required minlength="10"></textarea>
+            <span class="error" id="error-message"></span>
+          </div>
+
+          <button type="submit">Gönder</button>
+        </form>
+
+        <p id="success-message" hidden>Mesajın alındı,teşekkürler!</p>
+
+      </section>
+    </main>
+
+    <footer>
+      <section>
+        <h3>Keşfet</h3>
+        <ul>
+          <li><a href="films.html">Filmler</a></li>
+          <li><a href="genres.html">Türler</a></li>
+          <li><a href="favorites.html">Favorilerim</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Hakkımızda</h3>
+        <ul>
+          <li><a href="#">Hakkımızda</a></li>
+          <li><a href="#">Kariyer</a></li>
+          <li><a href="#">Basın</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>İletişim</h3>
+        <ul>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </section>
+
+      <p class="telif">Telif hakkı © 2026 Sinemaskop. Tüm hakları saklıdır.</p>
+    </footer>
+    <dialog id="giris-dialog"></dialog>
+    <script src="js/script.js"></script>
+  </body>
+</html>
