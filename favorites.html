@@ -14,9 +14,9 @@
   <body>
     <header>
       <nav>
-        <a href="index.html">Anasayfa</a>
-        <button aria-label="Menüyü aç" aria-expanded="false">☰</button>
-        <ul>
+        <a href="index.html">Sinemaskop</a>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="main-menu">☰</button>
+        <ul id="main-menu">
           <li><a href="films.html">Filmler</a></li>
           <li><a href="index.html#genres">Türler</a></li>
           <li><a href="favorites.html" aria-current="page">Favorilerim</a></li>
@@ -26,7 +26,7 @@
         <button class="sign-in">Giriş</button>
         <button class="sign-up">Kayıt Ol</button>
 
-        <button class="theme">Tema</button>
+        <button id="theme-toggle" class="theme">Tema</button>
       </nav>
     </header>
     <main>

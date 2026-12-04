@@ -133,10 +133,116 @@ button:hover{
 }
 
 
+header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
 
 
+header nav {
+    width: min(var(--max-width), 100% -2 rem);
+    margin-inline:auto;
+    padding-block: var(--space-3);
+    display:flex;
+    align-items:center;
+    gap:var(--space-4);
+}
 
 
+header nav > a:first-child{  /* navın doğrudan çocuğu olan ilk bağlantı.  */
+    font-family:var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color:var(--color-text);
+}
 
 
+#main-menu{
+    display:flex;
+    gap: var(--space-4);
+    margin: 0 auto;
+}
+
+
+#main-menu a {
+    text-decoration: none;
+    color: var(--color-text);
+    padding: var(--space-2) var(--space-3);
+    border-radius:var(--radius);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+#main-menu a:hover,
+#main-menu a:focus-visible{
+    background-color: var(--color-accent);
+}
+
+#main-menu a[aria-current="page"]{
+    background-color: var(--color-bg);
+    font-weight:700;
+    border-bottom: 3px solid var(--color-accent-dark);
+}
+
+
+.sign-in{
+    background-color:transparent;
+    color:var(--color-text);
+}
+
+
+.sign-in:hover{
+    background-color:var(--color-accent);
+}
+
+#theme-toggle{
+    background-color: transparent;
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+.menu-toggle{
+    display:none;
+}
+
+footer{
+    display: grid; 
+    grid-template-columns: repeat(3,1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    padding: var(--space-5) 1rem var(--space-4);
+    background-color:var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+
+
+.telif {
+    grid-column:1/-1;
+    text-align: center;
+    color: var(--color-muted);
+    margin: 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+footer {
+    padding-inline: max(1rem,(100% - var(--max-width))/2);
+}
+
+
+footer h3 {
+    margin-top:0;
+    font-size: 1.1rem;
+}
+
+footer a{
+    color: var(--color-text);
+    text-decoration:none;
+}
+
+footer a:hover,
+footer a:focus-visible{
+    color: var(--color-accent-dark);
+    text-decoration: underline;
+}
 
