@@ -7,3 +7,18 @@ menutoggle.addEventListener("click", function(){
 });
 
 
+const themeToggle = document.getElementById("theme-toggle");
+
+if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark-theme");
+    themeToggle.setAttribute("aria-pressed", "true");
+}
+
+themeToggle.addEventListener("click", function(){
+    const isDark= document.body.classList.toggle("dark-theme");
+    localStorage.setItem("theme", isDark ? "dark":"light");
+    themeToggle.setAttribute("aria-pressed", isDark);
+});
+
+
+
