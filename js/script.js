@@ -21,4 +21,30 @@ themeToggle.addEventListener("click", function(){
 });
 
 
+/* verileri çekecek olan fonksiyon */
 
+async function getFilms(){
+    const response = await fetch("data/films.json");
+
+    if (!response.ok){
+        throw new Error("Film verisi alınamadı: " + response.status);
+    }
+
+    const films = await response.json();  /* cevap gelene kadar burada bekle demektir. */
+    return films;     /* response.json() gelen metni javascript dizisine çevirir.*/
+}
+
+
+/* Çağırıp test ediyorum. */
+
+async function testFetch(){
+    try{
+        const films =await getFilms();
+        console.log("Film sayısı:", films.length);
+        console.log("İlk film:", films[0]);
+    }catch(error){
+        console.error("Hata:", error);
+    }
+}
+
+testFetch();
