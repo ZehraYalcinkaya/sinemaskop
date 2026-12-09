@@ -94,6 +94,7 @@ function renderFilms(films){
     });
 }
 
+let allFilms = [];
 
 async function startFilmsPage(){
     const loading = document.getElementById("loading");
@@ -101,8 +102,12 @@ async function startFilmsPage(){
 
     try{
         const films =await getFilms();
-        renderFilms(films);
-        document.getElementById("result-count").textContent = films.length +" film listeleniyor";
+        
+        allFilms = films;
+        fillGenreSelect(allFilms);
+        applyFilters();
+
+
     }catch(error){
         errorMessage.hidden = false ;
         console.error(error);
@@ -111,7 +116,78 @@ async function startFilmsPage(){
     }
 }
 
-
 if(document.getElementById("film-list")){
+    document.getElementById("search-input").addEventListener("input", applyFilters);
+    document.getElementById("genre-select").addEventListener("change", applyFilters);
+    document.getElementById("sort-select").addEventListener("change", applyFilters);
+
+    document.getElementById("clear-filters").addEventListener("click",function(){
+        document.getElementById("search-input").value = "";
+        document.getElementById("genre-select").value ="";
+        document.getElementById("sort-select").value = "newest";
+        applyFilters();
+    });
+
+    document.getElementById("filter-form").addEventListener("submit",function(event){
+        event.preventDefault();
+    });
+
     startFilmsPage();
 }
+
+/* films.jsondan film türlerini üretiyorum */
+
+function fillGenreSelect(films){
+    const genreSelect = document.getElementById("genre-select");
+    const genres = [];
+
+    films.forEach(function(film){
+        film.turler.forEach(function(tur){
+            if(!genres.includes(tur)){
+                genres.push(tur);
+            }
+        });
+    });
+
+    genres.sort(function(a, b){
+        return a.localeCompare(b, "tr");
+    });
+
+    genres.forEach(function(tur){
+        const option = document.createElement("option");
+        option.value = tur;
+        option.textContent = tur;
+        genreSelect.append(option);
+    });
+}
+
+
+/* filmleri arama ve filtreyle eşleştirip getirmek için*/
+
+function applyFilters(){
+    const searchText = document.getElementById("search-input").value.trim().toLocaleLowerCase("tr");
+    const selectedGenre = document.getElementById("genre-select").value;
+    const sortBy = document.getElementById("sort-select").value;
+    const emptyResult = document.getElementById("empty-result");
+
+    let filtered = allFilms.filter(function(film){
+        const matchesSearch = film.baslik.toLocaleLowerCase("tr").includes(searchText);
+        const matchesGenre = selectedGenre === "" || film.turler.includes(selectedGenre);
+        return matchesSearch && matchesGenre;
+    });
+
+    if(sortBy === "newest"){
+        filtered.sort(function(a, b){ return b.yil - a.yil; });
+    }else if(sortBy === "oldest"){
+        filtered.sort(function(a, b){ return a.yil - b.yil; });
+    }else if(sortBy === "rating"){
+        filtered.sort(function(a, b){ return b.puan - a.puan; });
+    }else if(sortBy === "title-asc"){
+        filtered.sort(function(a, b){ return a.baslik.localeCompare(b.baslik, "tr"); });
+    }
+
+    renderFilms(filtered);
+    document.getElementById("result-count").textContent = filtered.length + " film listeleniyor";
+    emptyResult.hidden = filtered.length > 0;
+}
+
