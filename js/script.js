@@ -35,7 +35,7 @@ async function getFilms(){
 }
 
 
-/* Çağırıp test ediyorum. */
+/* Çağırıp test ediyorum. 
 
 async function testFetch(){
     try{
@@ -47,4 +47,71 @@ async function testFetch(){
     }
 }
 
-testFetch();
+testFetch(); */
+
+
+function createFilmCard(film){
+    const card=document.createElement("article");
+    card.className="film-card";
+
+    const link = document.createElement("a");
+    link.className = "film-card_link";
+    link.href ="detail.html?id="+film.id;
+
+
+    const poster =document.createElement("div");
+    poster.className="film-card_poster";
+
+    const img =document.createElement("img");
+    img.src= film.poster;
+    img.alt= film.baslik + " filminin afişi";
+
+    const score= document.createElement("span");
+    score.className = "film-card_score";
+    score.textContent = film.puan;
+
+    const title = document.createElement("h3");
+    title.className = "film-card_title";
+    title.textContent = film.baslik;
+
+    const meta  = document.createElement("p");
+    meta.className = "film-card_meta";
+    meta.textContent = film.turler[0] + " . " + film.yil + " . " +film.sure +" dk";
+
+    poster.append(img, score);
+    link.append(poster, title, meta);
+    card.append(link);
+    return card;
+}
+
+
+function renderFilms(films){
+    const filmList =document.getElementById("film-list");
+    filmList.textContent = "";  /*eski kartları temizzlemek için*/
+
+    films.forEach(function(film){/*diziyi tek tek dolaşıp her film için kart üretir. */
+        filmList.append(createFilmCard(film));
+    });
+}
+
+
+async function startFilmsPage(){
+    const loading = document.getElementById("loading");
+    const errorMessage = document.getElementById("error-message");
+
+    try{
+        const films =await getFilms();
+        renderFilms(films);
+        document.getElementById("result-count").textContent = films.length +" film listeleniyor";
+    }catch(error){
+        errorMessage.hidden = false ;
+        console.error(error);
+    }finally{
+        loading.hidden = true;
+    }
+}
+
+
+if(document.getElementById("film-list")){
+    startFilmsPage();
+}
