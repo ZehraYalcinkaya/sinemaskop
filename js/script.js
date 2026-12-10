@@ -191,3 +191,134 @@ function applyFilters(){
     emptyResult.hidden = filtered.length > 0;
 }
 
+/* anasayfada puanı en yüksek 8 filmi gösteriyorum */
+
+async function startHomePage(){
+    const featuredList=document.getElementById("featured-films");
+
+    try{
+        const films = await getFilms();
+        const topFilms = films.slice()   /*orijinal diziyi bozmamak için kopyasını alıyorum*/
+                              .sort(function(a,b){return b.puan - a.puan;}) /*puana göre sıralar*/
+                              .slice(0, 8);  /*ilk 8 filmi seçer*/
+
+        featuredList.textContent = "";
+        topFilms.forEach(function(film){
+            featuredList.append(createFilmCard(film));
+        });
+    }catch(error){
+        console.error(error);
+    }
+}
+
+if(document.getElementById("featured-films")){
+    startHomePage();
+}
+
+
+
+/*detay sayfasını başlatıyorum*/
+
+async function startDetailPage(){
+    const loading = document.getElementById("loading");
+    const errorMessage = document.getElementById("error-message");
+    const detailArticle =document.querySelector(".film-detail");
+
+    const params = new URLSearchParams(window.location.search);
+    const filmId = Number(params.get("id"));
+
+    try{
+        const films = await getFilms();
+        const film = films.find(function(item){
+            return item.id === filmId;
+        });
+        if(!film){
+            detailArticle.hidden = true;
+            errorMessage.hidden = false;
+            return;
+        }
+        
+        renderFilmDetail(film, films);
+        
+    }catch(error){
+        detailArticle.hidden = true;
+        errorMessage.hidden = false;
+        console.error(error);
+    }finally{
+            loading.hidden = true;
+        }
+    }
+
+
+
+
+function renderFilmDetail(film, allFilmList){
+    document.title= film.baslik + " | Sinemaskop";
+
+    const posterFigure = document.querySelector(".film-poster");
+    const posterCaption =document.getElementById("poster-caption");
+    const img = document.createElement("img");
+    img.src = film.poster;
+    img.alt = film.baslik + " filmin afişi";
+    posterFigure.prepend(img);
+    posterCaption.textContent= film.baslik + " ("+film.yil+")";
+
+    document.getElementById("film-title").textContent = film.baslik + " ("+film.yil+")";
+    document.getElementById("film-meta").textContent= film.turler.join(", ")+ " . " + film.sure+" dk · Yönetmen: "+film.yonetmen;
+    document.getElementById("score-value").textContent = film.puan + " /100";
+    document.getElementById("film-summary").textContent = film.ozet;
+
+
+    /*oyuncuları gösteriyorum*/
+
+    const castList = document.getElementById("cast-list");
+    castList.textContent = "";
+    film.oyuncular.forEach(function(oyuncu){
+        const card = document.createElement("article");
+        card.className = "cast-card";
+
+        const name = document.createElement("h3");
+        name.textContent = oyuncu.ad;
+
+        const role = document.createElement("p");
+        role.textContent = oyuncu.rol;
+
+        const link = document.createElement("a");
+        link.href= oyuncu.resmiSayfa;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Resmi sayfa →" ;
+
+        card.append(name, role, link);
+        castList.append(card);
+    });
+
+
+    /* fragman gösteriyorum */
+    const trailerContainer = document.getElementById("trailer-container");
+    trailerContainer.textContent="";
+    if(film.fragmanId){
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube.com/embed/" + film.fragmanId;
+        iframe.title = film.baslik + " fragmanı";
+        iframe.allowFullscreen = true;
+        trailerContainer.append(iframe);
+    }
+
+    /* benzer filmeleri göstermek için */
+    const similarContainer = document.getElementById("similar-films");
+    similarContainer.textContent = "";
+    const similar = allFilmList.filter(function(item){
+        return item.id !== film.id && item.turler.some(function(tur){
+            return film.turler.includes(tur);
+        });
+    }).slice(0, 4);
+
+    similar.forEach(function(item){
+        similarContainer.append(createFilmCard(item));
+    });
+}
+
+if(document.getElementById("film-title")){
+    startDetailPage();
+}
