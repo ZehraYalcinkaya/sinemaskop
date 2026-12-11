@@ -317,8 +317,130 @@ function renderFilmDetail(film, allFilmList){
     similar.forEach(function(item){
         similarContainer.append(createFilmCard(item));
     });
+
+
+    const likeButton = document.getElementById("like-button");
+    const watchlistButton = document.getElementById("watchlist-button");
+
+    if(likeButton){
+        const isLiked= getSavedIds("sinemaskop_favorites").includes(film.id);
+        likeButton.textContent = isLiked ? "Beğenildi" : "Beğen";
+        likeButton.setAttribute("aria-pressed", String(isLiked));
+
+        likeButton.addEventListener("click", () => {
+            const added = toggleSavedId("sinemaskop_favorites", film.id);
+            likeButton.textContent = added ? "Beğenildi" : "Beğen";
+            likeButton.setAttribute("aria-pressed", String(added));
+        });
+    }
+
+    if (watchlistButton){
+        const isSaved = getSavedIds("sinemaskop_watchlist").includes(film.id);
+        watchlistButton.textContent = isSaved ? "İzleme Listesinde" : "İzleme Listesine Ekle";
+        watchlistButton.setAttribute("aria-pressed", String(isSaved));
+
+        watchlistButton.addEventListener("click", () =>{
+            const added = toggleSavedId("sinemaskop_watchlist",film.id);
+            watchlistButton.textContent = added ? "İzleme Listesinde": "İzleme Listesine Ekle";
+            watchlistButton.setAttribute("aria-pressed", String(added));
+        });
+    }
 }
 
 if(document.getElementById("film-title")){
     startDetailPage();
+}
+
+function getSavedIds(key){
+    const raw = localStorage.getItem(key);
+    if(!raw) return [];
+    
+    try{
+        return JSON.parse(raw);
+    }catch (e){
+        return [];
+    }
+}
+
+function saveIds(key, ids){
+    localStorage.setItem(key, JSON.stringify(ids));
+}
+
+/*film eklenince veya çıkarılınca toggle veriyorum*/
+
+function toggleSavedId(key,filmId){
+    const ids = getSavedIds(key);
+    const index = ids.indexOf(filmId);
+
+    if(index === -1){
+        ids.push(filmId);
+    }else{
+        ids.splice(index, 1);
+    }
+
+    saveIds(key, ids);
+    return index === -1;
+}
+
+
+const favoriteList = document.getElementById("favorite-list");
+const favoriteCount =  document.getElementById("favorite-count");
+const emptyFavorites = document.getElementById("empty-favorites");
+const tabFavorites = document.getElementById("tab-favorites");
+const tabWatchList = document.getElementById("tab-watchlist");
+
+if (favoriteList){
+    let activeTab = "sinemaskop_favorites";
+    let allFilms = [];
+
+    function renderSavedList(){
+        const savedIds = getSavedIds(activeTab);
+        const savedFilms = allFilms.filter((film) => savedIds.includes(film.id));
+
+        favoriteList.textContent = "";
+
+        if (favoriteCount){
+            favoriteCount.textContent = "Toplam " + savedFilms.length + " film";
+        }
+
+        if (savedFilms.length === 0){
+            if (emptyFavorites) emptyFavorites.hidden = false;
+            return;
+        }
+
+        if(emptyFavorites) emptyFavorites.hidden = true;
+        savedFilms.forEach((film)=> {
+            favoriteList.appendChild(createFilmCard(film));
+        });
+    }
+
+    async function startFavoritesPage(){
+        try{
+            allFilms = await getFilms();
+            renderSavedList();
+        }catch(error){
+            if(emptyFavorites){
+                emptyFavorites.textContent = "Filmler yüklenirken hata oluştu.";
+                emptyFavorites.hidden = false;
+            }
+        }
+    }
+
+    if (tabFavorites && tabWatchList){
+        tabFavorites.addEventListener("click", () => {
+            activeTab="sinemaskop_favorites";
+            tabFavorites.setAttribute("aria-selected", "true");
+            tabWatchList.setAttribute("aria-selected", "false");
+            renderSavedList();
+        });
+
+        tabWatchList.addEventListener("click", () =>{
+        activeTab = "sinemaskop_watchlist";
+        tabWatchList.setAttribute("aria-selected", "true");
+        tabFavorites.setAttribute("aria-selected", "false");
+        renderSavedList();
+        });
+    }
+
+    startFavoritesPage();
 }
