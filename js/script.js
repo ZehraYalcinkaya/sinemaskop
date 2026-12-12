@@ -444,3 +444,91 @@ if (favoriteList){
 
     startFavoritesPage();
 }
+
+
+/* iletişim formunu doğrulamak için  */
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm){
+    const nameInput = document.getElementById("contact-name");
+    const emailInput = document.getElementById("contact-email");
+    const subjectInput = document.getElementById("contact-subject");
+    const messageInput= document.getElementById("contact-message");
+    const successMessage = document.getElementById("success-message");
+
+    function showError(input, errorId,text){
+        document.getElementById(errorId).textContent = text;
+        input.classList.toggle("invalid", text !== "");
+        input.setAttribute("aria-invalid", String(text !== ""));
+    }
+
+    /*isim kısmını kontrol ediyorum */
+
+    function validateName(){
+        const value = nameInput.value.trim();
+        if(value === ""){
+            showError(nameInput,"error-name", "Ad soyad alanı boş bırakılamaz.");
+            return false;
+        }
+        if(value.length <2){
+
+            showError(nameInput, "error-name", "Ad soyad en az 2 karakter olmalı.");
+            return false;
+        }
+        showError(nameInput,"error-name", "");
+        return true;
+    }
+
+    /*email doğrulaması için */
+    function validateEmail(){
+        const value = emailInput.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(value === ""){
+            showError(emailInput, "error-email", "E-posta alanı boş bırakılamaz.");
+            return false;
+        }
+        if (!emailPattern.test(value)){
+            showError(emailInput,"error-email","Geçerli bir e-posta adresi gir.");
+            return false;
+        }
+        showError(emailInput , "error-email", "");
+        return true;
+    }
+
+    function validateSubject(){
+        if(subjectInput.value === ""){
+            showError(subjectInput, "error-subject", "Lütfen bir konu seç.");
+            return false;
+        }
+        showError(subjectInput, "error-subject","");
+        return true;
+    }
+
+    function validateMessage(){
+        const value = messageInput.value.trim();
+        if (value.length < 10){
+            showError(messageInput, "error-message", "Mesaj en az 10 karakter olmalı.");
+            return false;
+        }
+        showError(messageInput, "error-message", "");
+        return true;
+    }
+
+    contactForm.addEventListener("submit", (event)=>{
+        event.preventDefault();
+
+        //her doğrulamayı ayrı ayrı yapıyorum
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isSubjectValid= validateSubject();
+        const isMessageValid = validateMessage();
+
+        if (!(isNameValid && isEmailValid && isSubjectValid &&isMessageValid)){
+            successMessage.hidden = true;
+            return;
+        }
+
+        successMessage.hidden = false;
+        contactForm.reset();
+    });
+}
