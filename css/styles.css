@@ -594,8 +594,22 @@ textarea.invalid{
     }
 }
 
+#recommend-dialog{
+    width: min(520px,92vw);
+    max-height:99vh;
+    padding: var(--space-4);
+    border: none;
+    border-radius: var(--radius);
+    background-color:var(--color-white);
+    color: var(--color-text);
+    box-shadow: 0 20px 50px rgba(74, 52, 54, 0.25);
+}
 
+#recommend-dialog::backdrop{
+    background-color:rgba(74, 52, 54, 0.35);
+    backdrop-filter:blur(8px);
+}
 
-
-
-
+#recommend-form{
+    max-width: none;
+}

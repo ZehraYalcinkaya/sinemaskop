@@ -345,6 +345,82 @@ function renderFilmDetail(film, allFilmList){
             watchlistButton.setAttribute("aria-pressed", String(added));
         });
     }
+
+    /*arkadaşa önerme penderesi için */
+const recommendButton = document.getElementById("recommend-button");
+const recommendDialog= document.getElementById("recommend-dialog");
+const recommendForm = document.getElementById("recommend-form");
+const closeRecommend = document.getElementById("close-recommend");
+const recommendFilmName = document.getElementById("recommend-film-name");
+
+if (recommendButton && recommendDialog){
+    recommendFilmName.textContent = film.baslik;
+
+    recommendButton.addEventListener("click", () =>{
+        recommendDialog.showModal();
+    });
+
+    closeRecommend.addEventListener("click", () => {
+        recommendDialog.close() ;
+    });
+
+    recommendForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const email1 = document.getElementById("friend-email-1");
+        const email2 = document.getElementById("friend-email-2");
+        const email3 = document.getElementById("friend-email-3");
+        const optionalMessage = document.getElementById("recommend-message").value.trim();
+
+        let valid = true;
+
+        if (email1.value.trim() === "" || !emailPattern.test(email1.value.trim())){
+            document.getElementById("error-friend-1").textContent = "Geçerli bir e-posta gir.";
+            return false;
+        }else{
+            document.getElementById("error-friend-1").textContent = "";
+        }
+
+        function checkOptional(input,errorId){
+            const value = input.value.trim();
+            if(value !== "" && !emailPattern.test(value)){
+                document.getElementById(errorId).textContent = "Geçerli bir e-posta gir.";
+                return false;
+            }
+            document.getElementById(errorId).textContent="";
+            return true;
+        }
+
+        if (!checkOptional(email2, "error-friend-2")) valid = false;
+        if (!checkOptional(email3, "error-friend-3")) valid = false;
+
+        if(!valid) return ;
+
+        const recipients = [email1, email2, email3]
+            .map((el) => el.value.trim())
+            .filter((addr) => addr !== "")
+            .join(",");
+
+        const trailerLink = "https://www.youtube.com/watch?v=" + film.fragmanId;
+        const subject = encodeURIComponent("Sinemaskop: "+film.baslik);
+        let body = encodeURIComponent(
+            "Merhaba!\n\n"+
+            film.baslik + " filmini öneriyorum.\n" +
+            "Fragman : "+trailerLink + "\n\n"
+        );
+
+        if (optionalMessage !== ""){
+            body = encodeURIComponent(
+            optionalMessage + "\n\n"+
+            "Film: "+ film.baslik + "\nFragman: "+trailerLink
+        );
+    }
+
+    window.location.href = "mailto:"+ recipients + "?subject=" +subject+"&body="+body;
+    recommendDialog.close();
+    });
+}
 }
 
 if(document.getElementById("film-title")){
@@ -532,3 +608,5 @@ if (contactForm){
         contactForm.reset();
     });
 }
+
+
