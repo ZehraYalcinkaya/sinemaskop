@@ -610,3 +610,53 @@ if (contactForm){
 }
 
 
+/*giriş ekranı ve giriş alma*/
+
+
+const girisDialog =document.getElementById("giris-dialog");
+const signInButton=document.getElementById(".sign-in");
+const signUpButton = document.getElementById(".sign-up");
+const authForm= document.getElementById("auth-form");
+const authTitle = document.getElementById("auth-title");
+const authSubmit= document.getElementById("auth-Submit");
+const closeAuth = document.getElementById("close-auth");
+
+if(girirsDialog && signInButton && signUpButton){
+    function openAuth(mode){
+        authTitle.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap" ;
+        authDubmit.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap";
+        girisDialog.showModal();
+    }
+}
+
+signInButton.addEventListener("click", () => openAuth("login"));
+signUpButton.addEventListener("click", () => openAuth("signup"));
+closeAuth.addEventListener("click", () => girisDialog.close());
+
+authForm.addEventListener("submit", (event) =>{
+    event.preventDefault();
+    const email = document.getElementById("auth-email");
+    const password = document.getElementById("auth-password");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let valid = true;
+
+    if (!emailPattern.test(email.value.trim())){
+        document.getElementById("error-auth-email").textContent = "Geçerli bir e-posta gir.";
+        valid = false;
+    }else{
+        document.getElementById("error-auth-email").textContent ="";
+    }
+
+    if (password.value.length < 6){
+        document.getElementById("error-auth-password").textContent = "Şifre en az 6 karakter olmalı.";
+        valid = false;
+    }else{
+        document.getElementById("error-auth-password").textContent = "";
+    }
+
+    if (!valid) return;
+
+    localStorage.setItem("sinemaskop_user", email.valu.trim());
+    girisDialokg.close();
+    authForm.reset();
+});

@@ -594,7 +594,8 @@ textarea.invalid{
     }
 }
 
-#recommend-dialog{
+#recommend-dialog,
+#giris-dialog{
     width: min(520px,92vw);
     max-height:99vh;
     padding: var(--space-4);
@@ -603,9 +604,11 @@ textarea.invalid{
     background-color:var(--color-white);
     color: var(--color-text);
     box-shadow: 0 20px 50px rgba(74, 52, 54, 0.25);
+    overflow: auto;
 }
 
-#recommend-dialog::backdrop{
+#recommend-dialog::backdrop,
+#giris-dialog::backdrop{
     background-color:rgba(74, 52, 54, 0.35);
     backdrop-filter:blur(8px);
 }
@@ -613,3 +616,5 @@ textarea.invalid{
 #recommend-form{
     max-width: none;
 }
+
+
