@@ -614,20 +614,20 @@ if (contactForm){
 
 
 const girisDialog =document.getElementById("giris-dialog");
-const signInButton=document.getElementById(".sign-in");
-const signUpButton = document.getElementById(".sign-up");
+const signInButton=document.querySelector(".sign-in");
+const signUpButton = document.querySelector(".sign-up");
 const authForm= document.getElementById("auth-form");
 const authTitle = document.getElementById("auth-title");
-const authSubmit= document.getElementById("auth-Submit");
+const authSubmit= document.getElementById("auth-submit");
 const closeAuth = document.getElementById("close-auth");
 
-if(girirsDialog && signInButton && signUpButton){
+if(girisDialog && signInButton && signUpButton){
     function openAuth(mode){
         authTitle.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap" ;
-        authDubmit.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap";
+        authSubmit.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap";
         girisDialog.showModal();
     }
-}
+
 
 signInButton.addEventListener("click", () => openAuth("login"));
 signUpButton.addEventListener("click", () => openAuth("signup"));
@@ -656,7 +656,8 @@ authForm.addEventListener("submit", (event) =>{
 
     if (!valid) return;
 
-    localStorage.setItem("sinemaskop_user", email.valu.trim());
-    girisDialokg.close();
+    localStorage.setItem("sinemaskop_user", email.value.trim());
+    girisDialog.close();
     authForm.reset();
 });
+}
