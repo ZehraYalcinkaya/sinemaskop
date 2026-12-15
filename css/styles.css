@@ -618,3 +618,21 @@ textarea.invalid{
 }
 
 
+#scenes-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+}
+
+#scenes-list img{
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+@media (max-width: 600px){
+    #scenes-list{
+        grid-template-columns: 1fr;
+    }
+}

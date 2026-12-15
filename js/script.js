@@ -1,39 +1,37 @@
 const menutoggle = document.getElementById("menu-toggle");
 const mainMenu = document.getElementById("main-menu");
 
-menutoggle.addEventListener("click", function(){
-    const isOpen = mainMenu.classList.toggle("is-open");
-    menutoggle.setAttribute("aria-expanded", isOpen);
+menutoggle.addEventListener("click", function () {
+  const isOpen = mainMenu.classList.toggle("is-open");
+  menutoggle.setAttribute("aria-expanded", isOpen);
 });
-
 
 const themeToggle = document.getElementById("theme-toggle");
 
-if(localStorage.getItem("theme") === "dark"){
-    document.body.classList.add("dark-theme");
-    themeToggle.setAttribute("aria-pressed", "true");
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-theme");
+  themeToggle.setAttribute("aria-pressed", "true");
 }
 
-themeToggle.addEventListener("click", function(){
-    const isDark= document.body.classList.toggle("dark-theme");
-    localStorage.setItem("theme", isDark ? "dark":"light");
-    themeToggle.setAttribute("aria-pressed", isDark);
+themeToggle.addEventListener("click", function () {
+  const isDark = document.body.classList.toggle("dark-theme");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+  themeToggle.setAttribute("aria-pressed", isDark);
 });
-
 
 /* verileri çekecek olan fonksiyon */
 
-async function getFilms(){
-    const response = await fetch("data/films.json");
+async function getFilms() {
+  const response = await fetch("data/films.json");
 
-    if (!response.ok){
-        throw new Error("Film verisi alınamadı: " + response.status);
-    }
+  if (!response.ok) {
+    throw new Error("Film verisi alınamadı: " + response.status);
+  }
 
-    const films = await response.json();  /* cevap gelene kadar burada bekle demektir. */
-    return films;     /* response.json() gelen metni javascript dizisine çevirir.*/
+  const films =
+    await response.json(); /* cevap gelene kadar burada bekle demektir. */
+  return films; /* response.json() gelen metni javascript dizisine çevirir.*/
 }
-
 
 /* Çağırıp test ediyorum. 
 
@@ -49,609 +47,668 @@ async function testFetch(){
 
 testFetch(); */
 
+function createFilmCard(film) {
+  const card = document.createElement("article");
+  card.className = "film-card";
 
-function createFilmCard(film){
-    const card=document.createElement("article");
-    card.className="film-card";
+  const link = document.createElement("a");
+  link.className = "film-card_link";
+  link.href = "detail.html?id=" + film.id;
 
-    const link = document.createElement("a");
-    link.className = "film-card_link";
-    link.href ="detail.html?id="+film.id;
+  const poster = document.createElement("div");
+  poster.className = "film-card_poster";
 
+  const img = document.createElement("img");
+  img.src = film.poster;
+  img.alt = film.baslik + " filminin afişi";
 
-    const poster =document.createElement("div");
-    poster.className="film-card_poster";
+  const score = document.createElement("span");
+  score.className = "film-card_score";
+  score.textContent = film.puan;
 
-    const img =document.createElement("img");
-    img.src= film.poster;
-    img.alt= film.baslik + " filminin afişi";
+  const title = document.createElement("h3");
+  title.className = "film-card_title";
+  title.textContent = film.baslik;
 
-    const score= document.createElement("span");
-    score.className = "film-card_score";
-    score.textContent = film.puan;
+  const meta = document.createElement("p");
+  meta.className = "film-card_meta";
+  meta.textContent =
+    film.turler[0] + " . " + film.yil + " . " + film.sure + " dk";
 
-    const title = document.createElement("h3");
-    title.className = "film-card_title";
-    title.textContent = film.baslik;
-
-    const meta  = document.createElement("p");
-    meta.className = "film-card_meta";
-    meta.textContent = film.turler[0] + " . " + film.yil + " . " +film.sure +" dk";
-
-    poster.append(img, score);
-    link.append(poster, title, meta);
-    card.append(link);
-    return card;
+  poster.append(img, score);
+  link.append(poster, title, meta);
+  card.append(link);
+  return card;
 }
 
+function renderFilms(films) {
+  const filmList = document.getElementById("film-list");
+  filmList.textContent = ""; /*eski kartları temizzlemek için*/
 
-function renderFilms(films){
-    const filmList =document.getElementById("film-list");
-    filmList.textContent = "";  /*eski kartları temizzlemek için*/
-
-    films.forEach(function(film){/*diziyi tek tek dolaşıp her film için kart üretir. */
-        filmList.append(createFilmCard(film));
-    });
+  films.forEach(function (film) {
+    /*diziyi tek tek dolaşıp her film için kart üretir. */
+    filmList.append(createFilmCard(film));
+  });
 }
 
 let allFilms = [];
 
-async function startFilmsPage(){
-    const loading = document.getElementById("loading");
-    const errorMessage = document.getElementById("error-message");
+async function startFilmsPage() {
+  const loading = document.getElementById("loading");
+  const errorMessage = document.getElementById("error-message");
 
-    try{
-        const films =await getFilms();
-        
-        allFilms = films;
-        fillGenreSelect(allFilms);
-        applyFilters();
+  try {
+    const films = await getFilms();
 
-
-    }catch(error){
-        errorMessage.hidden = false ;
-        console.error(error);
-    }finally{
-        loading.hidden = true;
-    }
+    allFilms = films;
+    fillGenreSelect(allFilms);
+    applyFilters();
+  } catch (error) {
+    errorMessage.hidden = false;
+    console.error(error);
+  } finally {
+    loading.hidden = true;
+  }
 }
 
-if(document.getElementById("film-list")){
-    document.getElementById("search-input").addEventListener("input", applyFilters);
-    document.getElementById("genre-select").addEventListener("change", applyFilters);
-    document.getElementById("sort-select").addEventListener("change", applyFilters);
+if (document.getElementById("film-list")) {
+  document
+    .getElementById("search-input")
+    .addEventListener("input", applyFilters);
+  document
+    .getElementById("genre-select")
+    .addEventListener("change", applyFilters);
+  document
+    .getElementById("sort-select")
+    .addEventListener("change", applyFilters);
 
-    document.getElementById("clear-filters").addEventListener("click",function(){
-        document.getElementById("search-input").value = "";
-        document.getElementById("genre-select").value ="";
-        document.getElementById("sort-select").value = "newest";
-        applyFilters();
+  document
+    .getElementById("clear-filters")
+    .addEventListener("click", function () {
+      document.getElementById("search-input").value = "";
+      document.getElementById("genre-select").value = "";
+      document.getElementById("sort-select").value = "newest";
+      applyFilters();
     });
 
-    document.getElementById("filter-form").addEventListener("submit",function(event){
-        event.preventDefault();
+  document
+    .getElementById("filter-form")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
     });
 
-    startFilmsPage();
+  startFilmsPage();
 }
 
 /* films.jsondan film türlerini üretiyorum */
 
-function fillGenreSelect(films){
-    const genreSelect = document.getElementById("genre-select");
-    const genres = [];
+function fillGenreSelect(films) {
+  const genreSelect = document.getElementById("genre-select");
+  const genres = [];
 
-    films.forEach(function(film){
-        film.turler.forEach(function(tur){
-            if(!genres.includes(tur)){
-                genres.push(tur);
-            }
-        });
+  films.forEach(function (film) {
+    film.turler.forEach(function (tur) {
+      if (!genres.includes(tur)) {
+        genres.push(tur);
+      }
     });
+  });
 
-    genres.sort(function(a, b){
-        return a.localeCompare(b, "tr");
-    });
+  genres.sort(function (a, b) {
+    return a.localeCompare(b, "tr");
+  });
 
-    genres.forEach(function(tur){
-        const option = document.createElement("option");
-        option.value = tur;
-        option.textContent = tur;
-        genreSelect.append(option);
-    });
+  genres.forEach(function (tur) {
+    const option = document.createElement("option");
+    option.value = tur;
+    option.textContent = tur;
+    genreSelect.append(option);
+  });
 }
-
 
 /* filmleri arama ve filtreyle eşleştirip getirmek için*/
 
-function applyFilters(){
-    const searchText = document.getElementById("search-input").value.trim().toLocaleLowerCase("tr");
-    const selectedGenre = document.getElementById("genre-select").value;
-    const sortBy = document.getElementById("sort-select").value;
-    const emptyResult = document.getElementById("empty-result");
+function applyFilters() {
+  const searchText = document
+    .getElementById("search-input")
+    .value.trim()
+    .toLocaleLowerCase("tr");
+  const selectedGenre = document.getElementById("genre-select").value;
+  const sortBy = document.getElementById("sort-select").value;
+  const emptyResult = document.getElementById("empty-result");
 
-    let filtered = allFilms.filter(function(film){
-        const matchesSearch = film.baslik.toLocaleLowerCase("tr").includes(searchText);
-        const matchesGenre = selectedGenre === "" || film.turler.includes(selectedGenre);
-        return matchesSearch && matchesGenre;
+  let filtered = allFilms.filter(function (film) {
+    const matchesSearch = film.baslik
+      .toLocaleLowerCase("tr")
+      .includes(searchText);
+    const matchesGenre =
+      selectedGenre === "" || film.turler.includes(selectedGenre);
+    return matchesSearch && matchesGenre;
+  });
+
+  if (sortBy === "newest") {
+    filtered.sort(function (a, b) {
+      return b.yil - a.yil;
     });
+  } else if (sortBy === "oldest") {
+    filtered.sort(function (a, b) {
+      return a.yil - b.yil;
+    });
+  } else if (sortBy === "rating") {
+    filtered.sort(function (a, b) {
+      return b.puan - a.puan;
+    });
+  } else if (sortBy === "title-asc") {
+    filtered.sort(function (a, b) {
+      return a.baslik.localeCompare(b.baslik, "tr");
+    });
+  }
 
-    if(sortBy === "newest"){
-        filtered.sort(function(a, b){ return b.yil - a.yil; });
-    }else if(sortBy === "oldest"){
-        filtered.sort(function(a, b){ return a.yil - b.yil; });
-    }else if(sortBy === "rating"){
-        filtered.sort(function(a, b){ return b.puan - a.puan; });
-    }else if(sortBy === "title-asc"){
-        filtered.sort(function(a, b){ return a.baslik.localeCompare(b.baslik, "tr"); });
-    }
-
-    renderFilms(filtered);
-    document.getElementById("result-count").textContent = filtered.length + " film listeleniyor";
-    emptyResult.hidden = filtered.length > 0;
+  renderFilms(filtered);
+  document.getElementById("result-count").textContent =
+    filtered.length + " film listeleniyor";
+  emptyResult.hidden = filtered.length > 0;
 }
 
 /* anasayfada puanı en yüksek 8 filmi gösteriyorum */
 
-async function startHomePage(){
-    const featuredList=document.getElementById("featured-films");
+async function startHomePage() {
+  const featuredList = document.getElementById("featured-films");
 
-    try{
-        const films = await getFilms();
-        const topFilms = films.slice()   /*orijinal diziyi bozmamak için kopyasını alıyorum*/
-                              .sort(function(a,b){return b.puan - a.puan;}) /*puana göre sıralar*/
-                              .slice(0, 8);  /*ilk 8 filmi seçer*/
+  try {
+    const films = await getFilms();
+    const topFilms = films
+      .slice() /*orijinal diziyi bozmamak için kopyasını alıyorum*/
+      .sort(function (a, b) {
+        return b.puan - a.puan;
+      }) /*puana göre sıralar*/
+      .slice(0, 8); /*ilk 8 filmi seçer*/
 
-        featuredList.textContent = "";
-        topFilms.forEach(function(film){
-            featuredList.append(createFilmCard(film));
-        });
-    }catch(error){
-        console.error(error);
-    }
+    featuredList.textContent = "";
+    topFilms.forEach(function (film) {
+      featuredList.append(createFilmCard(film));
+    });
+  } catch (error) {
+    console.error(error);
+  }
 }
 
-if(document.getElementById("featured-films")){
-    startHomePage();
+if (document.getElementById("featured-films")) {
+  startHomePage();
 }
-
-
 
 /*detay sayfasını başlatıyorum*/
 
-async function startDetailPage(){
-    const loading = document.getElementById("loading");
-    const errorMessage = document.getElementById("error-message");
-    const detailArticle =document.querySelector(".film-detail");
+async function startDetailPage() {
+  const loading = document.getElementById("loading");
+  const errorMessage = document.getElementById("error-message");
+  const detailArticle = document.querySelector(".film-detail");
 
-    const params = new URLSearchParams(window.location.search);
-    const filmId = Number(params.get("id"));
+  const params = new URLSearchParams(window.location.search);
+  const filmId = Number(params.get("id"));
 
-    try{
-        const films = await getFilms();
-        const film = films.find(function(item){
-            return item.id === filmId;
-        });
-        if(!film){
-            detailArticle.hidden = true;
-            errorMessage.hidden = false;
-            return;
-        }
-        
-        renderFilmDetail(film, films);
-        
-    }catch(error){
-        detailArticle.hidden = true;
-        errorMessage.hidden = false;
-        console.error(error);
-    }finally{
-            loading.hidden = true;
-        }
-    }
-
-
-
-
-function renderFilmDetail(film, allFilmList){
-    document.title= film.baslik + " | Sinemaskop";
-
-    const posterFigure = document.querySelector(".film-poster");
-    const posterCaption =document.getElementById("poster-caption");
-    const img = document.createElement("img");
-    img.src = film.poster;
-    img.alt = film.baslik + " filmin afişi";
-    posterFigure.prepend(img);
-    posterCaption.textContent= film.baslik + " ("+film.yil+")";
-
-    document.getElementById("film-title").textContent = film.baslik + " ("+film.yil+")";
-    document.getElementById("film-meta").textContent= film.turler.join(", ")+ " . " + film.sure+" dk · Yönetmen: "+film.yonetmen;
-    document.getElementById("score-value").textContent = film.puan + " /100";
-    document.getElementById("film-summary").textContent = film.ozet;
-
-
-    /*oyuncuları gösteriyorum*/
-
-    const castList = document.getElementById("cast-list");
-    castList.textContent = "";
-    film.oyuncular.forEach(function(oyuncu){
-        const card = document.createElement("article");
-        card.className = "cast-card";
-
-        const name = document.createElement("h3");
-        name.textContent = oyuncu.ad;
-
-        const role = document.createElement("p");
-        role.textContent = oyuncu.rol;
-
-        const link = document.createElement("a");
-        link.href= oyuncu.resmiSayfa;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Resmi sayfa →" ;
-
-        card.append(name, role, link);
-        castList.append(card);
+  try {
+    const films = await getFilms();
+    const film = films.find(function (item) {
+      return item.id === filmId;
     });
-
-
-    /* fragman gösteriyorum */
-    const trailerContainer = document.getElementById("trailer-container");
-    trailerContainer.textContent="";
-    if(film.fragmanId){
-        const iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube.com/embed/" + film.fragmanId;
-        iframe.title = film.baslik + " fragmanı";
-        iframe.allowFullscreen = true;
-        trailerContainer.append(iframe);
+    if (!film) {
+      detailArticle.hidden = true;
+      errorMessage.hidden = false;
+      return;
     }
 
-    /* benzer filmeleri göstermek için */
-    const similarContainer = document.getElementById("similar-films");
-    similarContainer.textContent = "";
-    const similar = allFilmList.filter(function(item){
-        return item.id !== film.id && item.turler.some(function(tur){
-            return film.turler.includes(tur);
-        });
-    }).slice(0, 4);
+    renderFilmDetail(film, films);
+  } catch (error) {
+    detailArticle.hidden = true;
+    errorMessage.hidden = false;
+    console.error(error);
+  } finally {
+    loading.hidden = true;
+  }
+}
 
-    similar.forEach(function(item){
-        similarContainer.append(createFilmCard(item));
+function renderFilmDetail(film, allFilmList) {
+  document.title = film.baslik + " | Sinemaskop";
+
+  const posterFigure = document.querySelector(".film-poster");
+  const posterCaption = document.getElementById("poster-caption");
+  const img = document.createElement("img");
+  img.src = film.poster;
+  img.alt = film.baslik + " filmin afişi";
+  posterFigure.prepend(img);
+  posterCaption.textContent = film.baslik + " (" + film.yil + ")";
+
+  document.getElementById("film-title").textContent =
+    film.baslik + " (" + film.yil + ")";
+  document.getElementById("film-meta").textContent =
+    film.turler.join(", ") +
+    " . " +
+    film.sure +
+    " dk · Yönetmen: " +
+    film.yonetmen;
+  document.getElementById("score-value").textContent = film.puan + " /100";
+  document.getElementById("film-summary").textContent = film.ozet;
+
+  /*sahneleri gösteriyorum*/
+
+  const scenesList = document.getElementById("scenes-list");
+  scenesList.textContent = "";
+
+  if (film.sahneler && film.sahneler.length > 0) {
+    film.sahneler.forEach(function (sahneYolu, index) {
+      const img = document.createElement("img");
+      img.src = sahneYolu;
+      img.alt = film.baslik + " sahnesi " + (index + 1);
+      scenesList.append(img);
     });
+  }
 
+  /*oyuncuları gösteriyorum*/
 
-    const likeButton = document.getElementById("like-button");
-    const watchlistButton = document.getElementById("watchlist-button");
+  const castList = document.getElementById("cast-list");
+  castList.textContent = "";
+  film.oyuncular.forEach(function (oyuncu) {
+    const card = document.createElement("article");
+    card.className = "cast-card";
 
-    if(likeButton){
-        const isLiked= getSavedIds("sinemaskop_favorites").includes(film.id);
-        likeButton.textContent = isLiked ? "Beğenildi" : "Beğen";
-        likeButton.setAttribute("aria-pressed", String(isLiked));
+    const name = document.createElement("h3");
+    name.textContent = oyuncu.ad;
 
-        likeButton.addEventListener("click", () => {
-            const added = toggleSavedId("sinemaskop_favorites", film.id);
-            likeButton.textContent = added ? "Beğenildi" : "Beğen";
-            likeButton.setAttribute("aria-pressed", String(added));
-        });
-    }
+    const role = document.createElement("p");
+    role.textContent = oyuncu.rol;
 
-    if (watchlistButton){
-        const isSaved = getSavedIds("sinemaskop_watchlist").includes(film.id);
-        watchlistButton.textContent = isSaved ? "İzleme Listesinde" : "İzleme Listesine Ekle";
-        watchlistButton.setAttribute("aria-pressed", String(isSaved));
+    const link = document.createElement("a");
+    link.href = oyuncu.resmiSayfa;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Resmi sayfa →";
 
-        watchlistButton.addEventListener("click", () =>{
-            const added = toggleSavedId("sinemaskop_watchlist",film.id);
-            watchlistButton.textContent = added ? "İzleme Listesinde": "İzleme Listesine Ekle";
-            watchlistButton.setAttribute("aria-pressed", String(added));
-        });
-    }
+    card.append(name, role, link);
+    castList.append(card);
+  });
 
-    /*arkadaşa önerme penderesi için */
-const recommendButton = document.getElementById("recommend-button");
-const recommendDialog= document.getElementById("recommend-dialog");
-const recommendForm = document.getElementById("recommend-form");
-const closeRecommend = document.getElementById("close-recommend");
-const recommendFilmName = document.getElementById("recommend-film-name");
+  /* fragman gösteriyorum */
+  const trailerContainer = document.getElementById("trailer-container");
+  trailerContainer.textContent = "";
+  if (film.fragmanId) {
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/" + film.fragmanId;
+    iframe.title = film.baslik + " fragmanı";
+    iframe.allowFullscreen = true;
+    trailerContainer.append(iframe);
+  }
 
-if (recommendButton && recommendDialog){
+  /* benzer filmeleri göstermek için */
+  const similarContainer = document.getElementById("similar-films");
+  similarContainer.textContent = "";
+  const similar = allFilmList
+    .filter(function (item) {
+      return (
+        item.id !== film.id &&
+        item.turler.some(function (tur) {
+          return film.turler.includes(tur);
+        })
+      );
+    })
+    .slice(0, 4);
+
+  similar.forEach(function (item) {
+    similarContainer.append(createFilmCard(item));
+  });
+
+  const likeButton = document.getElementById("like-button");
+  const watchlistButton = document.getElementById("watchlist-button");
+
+  if (likeButton) {
+    const isLiked = getSavedIds("sinemaskop_favorites").includes(film.id);
+    likeButton.textContent = isLiked ? "Beğenildi" : "Beğen";
+    likeButton.setAttribute("aria-pressed", String(isLiked));
+
+    likeButton.addEventListener("click", () => {
+      const added = toggleSavedId("sinemaskop_favorites", film.id);
+      likeButton.textContent = added ? "Beğenildi" : "Beğen";
+      likeButton.setAttribute("aria-pressed", String(added));
+    });
+  }
+
+  if (watchlistButton) {
+    const isSaved = getSavedIds("sinemaskop_watchlist").includes(film.id);
+    watchlistButton.textContent = isSaved
+      ? "İzleme Listesinde"
+      : "İzleme Listesine Ekle";
+    watchlistButton.setAttribute("aria-pressed", String(isSaved));
+
+    watchlistButton.addEventListener("click", () => {
+      const added = toggleSavedId("sinemaskop_watchlist", film.id);
+      watchlistButton.textContent = added
+        ? "İzleme Listesinde"
+        : "İzleme Listesine Ekle";
+      watchlistButton.setAttribute("aria-pressed", String(added));
+    });
+  }
+
+  /*arkadaşa önerme penderesi için */
+  const recommendButton = document.getElementById("recommend-button");
+  const recommendDialog = document.getElementById("recommend-dialog");
+  const recommendForm = document.getElementById("recommend-form");
+  const closeRecommend = document.getElementById("close-recommend");
+  const recommendFilmName = document.getElementById("recommend-film-name");
+
+  if (recommendButton && recommendDialog) {
     recommendFilmName.textContent = film.baslik;
 
-    recommendButton.addEventListener("click", () =>{
-        recommendDialog.showModal();
+    recommendButton.addEventListener("click", () => {
+      recommendDialog.showModal();
     });
 
     closeRecommend.addEventListener("click", () => {
-        recommendDialog.close() ;
+      recommendDialog.close();
     });
 
     recommendForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+      event.preventDefault();
 
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const email1 = document.getElementById("friend-email-1");
-        const email2 = document.getElementById("friend-email-2");
-        const email3 = document.getElementById("friend-email-3");
-        const optionalMessage = document.getElementById("recommend-message").value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const email1 = document.getElementById("friend-email-1");
+      const email2 = document.getElementById("friend-email-2");
+      const email3 = document.getElementById("friend-email-3");
+      const optionalMessage = document
+        .getElementById("recommend-message")
+        .value.trim();
 
-        let valid = true;
+      let valid = true;
 
-        if (email1.value.trim() === "" || !emailPattern.test(email1.value.trim())){
-            document.getElementById("error-friend-1").textContent = "Geçerli bir e-posta gir.";
-            return false;
-        }else{
-            document.getElementById("error-friend-1").textContent = "";
+      if (
+        email1.value.trim() === "" ||
+        !emailPattern.test(email1.value.trim())
+      ) {
+        document.getElementById("error-friend-1").textContent =
+          "Geçerli bir e-posta gir.";
+        return false;
+      } else {
+        document.getElementById("error-friend-1").textContent = "";
+      }
+
+      function checkOptional(input, errorId) {
+        const value = input.value.trim();
+        if (value !== "" && !emailPattern.test(value)) {
+          document.getElementById(errorId).textContent =
+            "Geçerli bir e-posta gir.";
+          return false;
         }
+        document.getElementById(errorId).textContent = "";
+        return true;
+      }
 
-        function checkOptional(input,errorId){
-            const value = input.value.trim();
-            if(value !== "" && !emailPattern.test(value)){
-                document.getElementById(errorId).textContent = "Geçerli bir e-posta gir.";
-                return false;
-            }
-            document.getElementById(errorId).textContent="";
-            return true;
-        }
+      if (!checkOptional(email2, "error-friend-2")) valid = false;
+      if (!checkOptional(email3, "error-friend-3")) valid = false;
 
-        if (!checkOptional(email2, "error-friend-2")) valid = false;
-        if (!checkOptional(email3, "error-friend-3")) valid = false;
+      if (!valid) return;
 
-        if(!valid) return ;
+      const recipients = [email1, email2, email3]
+        .map((el) => el.value.trim())
+        .filter((addr) => addr !== "")
+        .join(",");
 
-        const recipients = [email1, email2, email3]
-            .map((el) => el.value.trim())
-            .filter((addr) => addr !== "")
-            .join(",");
+      const trailerLink = "https://www.youtube.com/watch?v=" + film.fragmanId;
+      const subject = encodeURIComponent("Sinemaskop: " + film.baslik);
+      let body = encodeURIComponent(
+        "Merhaba!\n\n" +
+          film.baslik +
+          " filmini öneriyorum.\n" +
+          "Fragman : " +
+          trailerLink +
+          "\n\n",
+      );
 
-        const trailerLink = "https://www.youtube.com/watch?v=" + film.fragmanId;
-        const subject = encodeURIComponent("Sinemaskop: "+film.baslik);
-        let body = encodeURIComponent(
-            "Merhaba!\n\n"+
-            film.baslik + " filmini öneriyorum.\n" +
-            "Fragman : "+trailerLink + "\n\n"
+      if (optionalMessage !== "") {
+        body = encodeURIComponent(
+          optionalMessage +
+            "\n\n" +
+            "Film: " +
+            film.baslik +
+            "\nFragman: " +
+            trailerLink,
         );
+      }
 
-        if (optionalMessage !== ""){
-            body = encodeURIComponent(
-            optionalMessage + "\n\n"+
-            "Film: "+ film.baslik + "\nFragman: "+trailerLink
-        );
-    }
-
-    window.location.href = "mailto:"+ recipients + "?subject=" +subject+"&body="+body;
-    recommendDialog.close();
+      window.location.href =
+        "mailto:" + recipients + "?subject=" + subject + "&body=" + body;
+      recommendDialog.close();
     });
-}
-}
-
-if(document.getElementById("film-title")){
-    startDetailPage();
+  }
 }
 
-function getSavedIds(key){
-    const raw = localStorage.getItem(key);
-    if(!raw) return [];
-    
-    try{
-        return JSON.parse(raw);
-    }catch (e){
-        return [];
-    }
+if (document.getElementById("film-title")) {
+  startDetailPage();
 }
 
-function saveIds(key, ids){
-    localStorage.setItem(key, JSON.stringify(ids));
+function getSavedIds(key) {
+  const raw = localStorage.getItem(key);
+  if (!raw) return [];
+
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveIds(key, ids) {
+  localStorage.setItem(key, JSON.stringify(ids));
 }
 
 /*film eklenince veya çıkarılınca toggle veriyorum*/
 
-function toggleSavedId(key,filmId){
-    const ids = getSavedIds(key);
-    const index = ids.indexOf(filmId);
+function toggleSavedId(key, filmId) {
+  const ids = getSavedIds(key);
+  const index = ids.indexOf(filmId);
 
-    if(index === -1){
-        ids.push(filmId);
-    }else{
-        ids.splice(index, 1);
-    }
+  if (index === -1) {
+    ids.push(filmId);
+  } else {
+    ids.splice(index, 1);
+  }
 
-    saveIds(key, ids);
-    return index === -1;
+  saveIds(key, ids);
+  return index === -1;
 }
 
-
 const favoriteList = document.getElementById("favorite-list");
-const favoriteCount =  document.getElementById("favorite-count");
+const favoriteCount = document.getElementById("favorite-count");
 const emptyFavorites = document.getElementById("empty-favorites");
 const tabFavorites = document.getElementById("tab-favorites");
 const tabWatchList = document.getElementById("tab-watchlist");
 
-if (favoriteList){
-    let activeTab = "sinemaskop_favorites";
-    let allFilms = [];
+if (favoriteList) {
+  let activeTab = "sinemaskop_favorites";
+  let allFilms = [];
 
-    function renderSavedList(){
-        const savedIds = getSavedIds(activeTab);
-        const savedFilms = allFilms.filter((film) => savedIds.includes(film.id));
+  function renderSavedList() {
+    const savedIds = getSavedIds(activeTab);
+    const savedFilms = allFilms.filter((film) => savedIds.includes(film.id));
 
-        favoriteList.textContent = "";
+    favoriteList.textContent = "";
 
-        if (favoriteCount){
-            favoriteCount.textContent = "Toplam " + savedFilms.length + " film";
-        }
-
-        if (savedFilms.length === 0){
-            if (emptyFavorites) emptyFavorites.hidden = false;
-            return;
-        }
-
-        if(emptyFavorites) emptyFavorites.hidden = true;
-        savedFilms.forEach((film)=> {
-            favoriteList.appendChild(createFilmCard(film));
-        });
+    if (favoriteCount) {
+      favoriteCount.textContent = "Toplam " + savedFilms.length + " film";
     }
 
-    async function startFavoritesPage(){
-        try{
-            allFilms = await getFilms();
-            renderSavedList();
-        }catch(error){
-            if(emptyFavorites){
-                emptyFavorites.textContent = "Filmler yüklenirken hata oluştu.";
-                emptyFavorites.hidden = false;
-            }
-        }
+    if (savedFilms.length === 0) {
+      if (emptyFavorites) emptyFavorites.hidden = false;
+      return;
     }
 
-    if (tabFavorites && tabWatchList){
-        tabFavorites.addEventListener("click", () => {
-            activeTab="sinemaskop_favorites";
-            tabFavorites.setAttribute("aria-selected", "true");
-            tabWatchList.setAttribute("aria-selected", "false");
-            renderSavedList();
-        });
+    if (emptyFavorites) emptyFavorites.hidden = true;
+    savedFilms.forEach((film) => {
+      favoriteList.appendChild(createFilmCard(film));
+    });
+  }
 
-        tabWatchList.addEventListener("click", () =>{
-        activeTab = "sinemaskop_watchlist";
-        tabWatchList.setAttribute("aria-selected", "true");
-        tabFavorites.setAttribute("aria-selected", "false");
-        renderSavedList();
-        });
+  async function startFavoritesPage() {
+    try {
+      allFilms = await getFilms();
+      renderSavedList();
+    } catch (error) {
+      if (emptyFavorites) {
+        emptyFavorites.textContent = "Filmler yüklenirken hata oluştu.";
+        emptyFavorites.hidden = false;
+      }
     }
+  }
 
-    startFavoritesPage();
+  if (tabFavorites && tabWatchList) {
+    tabFavorites.addEventListener("click", () => {
+      activeTab = "sinemaskop_favorites";
+      tabFavorites.setAttribute("aria-selected", "true");
+      tabWatchList.setAttribute("aria-selected", "false");
+      renderSavedList();
+    });
+
+    tabWatchList.addEventListener("click", () => {
+      activeTab = "sinemaskop_watchlist";
+      tabWatchList.setAttribute("aria-selected", "true");
+      tabFavorites.setAttribute("aria-selected", "false");
+      renderSavedList();
+    });
+  }
+
+  startFavoritesPage();
 }
-
 
 /* iletişim formunu doğrulamak için  */
 const contactForm = document.getElementById("contact-form");
 
-if (contactForm){
-    const nameInput = document.getElementById("contact-name");
-    const emailInput = document.getElementById("contact-email");
-    const subjectInput = document.getElementById("contact-subject");
-    const messageInput= document.getElementById("contact-message");
-    const successMessage = document.getElementById("success-message");
+if (contactForm) {
+  const nameInput = document.getElementById("contact-name");
+  const emailInput = document.getElementById("contact-email");
+  const subjectInput = document.getElementById("contact-subject");
+  const messageInput = document.getElementById("contact-message");
+  const successMessage = document.getElementById("success-message");
 
-    function showError(input, errorId,text){
-        document.getElementById(errorId).textContent = text;
-        input.classList.toggle("invalid", text !== "");
-        input.setAttribute("aria-invalid", String(text !== ""));
+  function showError(input, errorId, text) {
+    document.getElementById(errorId).textContent = text;
+    input.classList.toggle("invalid", text !== "");
+    input.setAttribute("aria-invalid", String(text !== ""));
+  }
+
+  /*isim kısmını kontrol ediyorum */
+
+  function validateName() {
+    const value = nameInput.value.trim();
+    if (value === "") {
+      showError(nameInput, "error-name", "Ad soyad alanı boş bırakılamaz.");
+      return false;
+    }
+    if (value.length < 2) {
+      showError(nameInput, "error-name", "Ad soyad en az 2 karakter olmalı.");
+      return false;
+    }
+    showError(nameInput, "error-name", "");
+    return true;
+  }
+
+  /*email doğrulaması için */
+  function validateEmail() {
+    const value = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (value === "") {
+      showError(emailInput, "error-email", "E-posta alanı boş bırakılamaz.");
+      return false;
+    }
+    if (!emailPattern.test(value)) {
+      showError(emailInput, "error-email", "Geçerli bir e-posta adresi gir.");
+      return false;
+    }
+    showError(emailInput, "error-email", "");
+    return true;
+  }
+
+  function validateSubject() {
+    if (subjectInput.value === "") {
+      showError(subjectInput, "error-subject", "Lütfen bir konu seç.");
+      return false;
+    }
+    showError(subjectInput, "error-subject", "");
+    return true;
+  }
+
+  function validateMessage() {
+    const value = messageInput.value.trim();
+    if (value.length < 10) {
+      showError(
+        messageInput,
+        "error-message",
+        "Mesaj en az 10 karakter olmalı.",
+      );
+      return false;
+    }
+    showError(messageInput, "error-message", "");
+    return true;
+  }
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    //her doğrulamayı ayrı ayrı yapıyorum
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isSubjectValid = validateSubject();
+    const isMessageValid = validateMessage();
+
+    if (!(isNameValid && isEmailValid && isSubjectValid && isMessageValid)) {
+      successMessage.hidden = true;
+      return;
     }
 
-    /*isim kısmını kontrol ediyorum */
-
-    function validateName(){
-        const value = nameInput.value.trim();
-        if(value === ""){
-            showError(nameInput,"error-name", "Ad soyad alanı boş bırakılamaz.");
-            return false;
-        }
-        if(value.length <2){
-
-            showError(nameInput, "error-name", "Ad soyad en az 2 karakter olmalı.");
-            return false;
-        }
-        showError(nameInput,"error-name", "");
-        return true;
-    }
-
-    /*email doğrulaması için */
-    function validateEmail(){
-        const value = emailInput.value.trim();
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if(value === ""){
-            showError(emailInput, "error-email", "E-posta alanı boş bırakılamaz.");
-            return false;
-        }
-        if (!emailPattern.test(value)){
-            showError(emailInput,"error-email","Geçerli bir e-posta adresi gir.");
-            return false;
-        }
-        showError(emailInput , "error-email", "");
-        return true;
-    }
-
-    function validateSubject(){
-        if(subjectInput.value === ""){
-            showError(subjectInput, "error-subject", "Lütfen bir konu seç.");
-            return false;
-        }
-        showError(subjectInput, "error-subject","");
-        return true;
-    }
-
-    function validateMessage(){
-        const value = messageInput.value.trim();
-        if (value.length < 10){
-            showError(messageInput, "error-message", "Mesaj en az 10 karakter olmalı.");
-            return false;
-        }
-        showError(messageInput, "error-message", "");
-        return true;
-    }
-
-    contactForm.addEventListener("submit", (event)=>{
-        event.preventDefault();
-
-        //her doğrulamayı ayrı ayrı yapıyorum
-        const isNameValid = validateName();
-        const isEmailValid = validateEmail();
-        const isSubjectValid= validateSubject();
-        const isMessageValid = validateMessage();
-
-        if (!(isNameValid && isEmailValid && isSubjectValid &&isMessageValid)){
-            successMessage.hidden = true;
-            return;
-        }
-
-        successMessage.hidden = false;
-        contactForm.reset();
-    });
+    successMessage.hidden = false;
+    contactForm.reset();
+  });
 }
-
 
 /*giriş ekranı ve giriş alma*/
 
-
-const girisDialog =document.getElementById("giris-dialog");
-const signInButton=document.querySelector(".sign-in");
+const girisDialog = document.getElementById("giris-dialog");
+const signInButton = document.querySelector(".sign-in");
 const signUpButton = document.querySelector(".sign-up");
-const authForm= document.getElementById("auth-form");
+const authForm = document.getElementById("auth-form");
 const authTitle = document.getElementById("auth-title");
-const authSubmit= document.getElementById("auth-submit");
+const authSubmit = document.getElementById("auth-submit");
 const closeAuth = document.getElementById("close-auth");
 
-if(girisDialog && signInButton && signUpButton){
-    function openAuth(mode){
-        authTitle.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap" ;
-        authSubmit.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap";
-        girisDialog.showModal();
-    }
+if (girisDialog && signInButton && signUpButton) {
+  function openAuth(mode) {
+    authTitle.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap";
+    authSubmit.textContent = mode === "signup" ? "Kayıt Ol" : "Giriş Yap";
+    girisDialog.showModal();
+  }
 
+  signInButton.addEventListener("click", () => openAuth("login"));
+  signUpButton.addEventListener("click", () => openAuth("signup"));
+  closeAuth.addEventListener("click", () => girisDialog.close());
 
-signInButton.addEventListener("click", () => openAuth("login"));
-signUpButton.addEventListener("click", () => openAuth("signup"));
-closeAuth.addEventListener("click", () => girisDialog.close());
-
-authForm.addEventListener("submit", (event) =>{
+  authForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const email = document.getElementById("auth-email");
     const password = document.getElementById("auth-password");
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     let valid = true;
 
-    if (!emailPattern.test(email.value.trim())){
-        document.getElementById("error-auth-email").textContent = "Geçerli bir e-posta gir.";
-        valid = false;
-    }else{
-        document.getElementById("error-auth-email").textContent ="";
+    if (!emailPattern.test(email.value.trim())) {
+      document.getElementById("error-auth-email").textContent =
+        "Geçerli bir e-posta gir.";
+      valid = false;
+    } else {
+      document.getElementById("error-auth-email").textContent = "";
     }
 
-    if (password.value.length < 6){
-        document.getElementById("error-auth-password").textContent = "Şifre en az 6 karakter olmalı.";
-        valid = false;
-    }else{
-        document.getElementById("error-auth-password").textContent = "";
+    if (password.value.length < 6) {
+      document.getElementById("error-auth-password").textContent =
+        "Şifre en az 6 karakter olmalı.";
+      valid = false;
+    } else {
+      document.getElementById("error-auth-password").textContent = "";
     }
 
     if (!valid) return;
@@ -659,5 +716,5 @@ authForm.addEventListener("submit", (event) =>{
     localStorage.setItem("sinemaskop_user", email.value.trim());
     girisDialog.close();
     authForm.reset();
-});
+  });
 }
