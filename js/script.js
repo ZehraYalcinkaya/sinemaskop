@@ -89,6 +89,17 @@ function renderFilms(films) {
     /*diziyi tek tek dolaşıp her film için kart üretir. */
     filmList.append(createFilmCard(film));
   });
+
+
+  const loadMoreBtn = document.getElementById("load-more-btn");
+  if(loadMoreBtn){
+    loadMoreBtn.hidden = films.length >= filteredFilms.length;
+  }
+}
+
+function showMoreFilms(){
+  visibleCount = visibleCount +pageSize;
+  renderFilms(filteredFilms.slice(0, visibleCount));
 }
 
 let allFilms = [];
@@ -102,6 +113,11 @@ async function startFilmsPage() {
 
     allFilms = films;
     fillGenreSelect(allFilms);
+    const params = new URLSearchParams(window.location.search);
+    const tur = params.get("tur");
+    if(tur){
+      document.getElementById("genre-select").value = tur;
+    }
     applyFilters();
   } catch (error) {
     errorMessage.hidden = false;
@@ -137,6 +153,11 @@ if (document.getElementById("film-list")) {
       event.preventDefault();
     });
 
+    document
+    .getElementById("load-more-btn")
+    .addEventListener("click",showMoreFilms);
+
+
   startFilmsPage();
 }
 
@@ -167,6 +188,9 @@ function fillGenreSelect(films) {
 }
 
 /* filmleri arama ve filtreyle eşleştirip getirmek için*/
+    let filteredFilms =[];
+    let visibleCount = 0;
+    const pageSize=8;
 
 function applyFilters() {
   const searchText = document
@@ -204,16 +228,21 @@ function applyFilters() {
     });
   }
 
-  renderFilms(filtered);
+
+  filteredFilms =filtered;
+  visibleCount =pageSize;
+  renderFilms(filteredFilms.slice(0,visibleCount));
   document.getElementById("result-count").textContent =
     filtered.length + " film listeleniyor";
-  emptyResult.hidden = filtered.length > 0;
+  emptyResult.hidden = filteredFilms.length > 0;
 }
 
 /* anasayfada puanı en yüksek 8 filmi gösteriyorum */
 
 async function startHomePage() {
   const featuredList = document.getElementById("featured-films");
+  const loading = document.getElementById("loading");
+  const errorMessage = document.getElementById("error-message");
 
   try {
     const films = await getFilms();
@@ -229,7 +258,11 @@ async function startHomePage() {
       featuredList.append(createFilmCard(film));
     });
   } catch (error) {
+    errorMessage.hidden = false;
     console.error(error);
+
+  }finally{
+    loading.hidden=true;
   }
 }
 
@@ -259,6 +292,13 @@ async function startDetailPage() {
     }
 
     renderFilmDetail(film, films);
+    detailArticle.hidden=false;
+
+    document.querySelectorAll("main section").forEach(function (bolum){
+      bolum.hidden=false;
+    });
+
+
   } catch (error) {
     detailArticle.hidden = true;
     errorMessage.hidden = false;
@@ -547,29 +587,32 @@ if (favoriteList) {
   }
 
   async function startFavoritesPage() {
+    const loading = document.getElementById("loading");
+    const errorMessage = document.getElementById("error-message");
     try {
       allFilms = await getFilms();
       renderSavedList();
     } catch (error) {
       if (emptyFavorites) {
-        emptyFavorites.textContent = "Filmler yüklenirken hata oluştu.";
-        emptyFavorites.hidden = false;
+        errorMessage.hidden = false;
       }
+    }finally{
+      loading.hidden=true;
     }
   }
 
   if (tabFavorites && tabWatchList) {
     tabFavorites.addEventListener("click", () => {
       activeTab = "sinemaskop_favorites";
-      tabFavorites.setAttribute("aria-selected", "true");
-      tabWatchList.setAttribute("aria-selected", "false");
+      tabFavorites.setAttribute("aria-pressed", "true");
+      tabWatchList.setAttribute("aria-pressed", "false");
       renderSavedList();
     });
 
     tabWatchList.addEventListener("click", () => {
       activeTab = "sinemaskop_watchlist";
-      tabWatchList.setAttribute("aria-selected", "true");
-      tabFavorites.setAttribute("aria-selected", "false");
+      tabWatchList.setAttribute("aria-pressed", "true");
+      tabFavorites.setAttribute("aria-pressed", "false");
       renderSavedList();
     });
   }

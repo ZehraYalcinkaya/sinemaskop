@@ -300,9 +300,9 @@
 
     "fragmanId": "yRUAzGQ3nSY",
     "oyuncular": [
-      { "ad": "Amy Poehler", "rol": "Neşe", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Phyllis Smith", "rol": "Üzüntü", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Bill Hader", "rol": "Korku", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Amy Poehler", "rol": "Neşe", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Phyllis Smith", "rol": "Üzüntü", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Bill Hader", "rol": "Korku", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -327,17 +327,17 @@
       {
         "ad": "Anthony Gonzalez",
         "rol": "Miguel",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Gael García Bernal",
         "rol": "Hector",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Benjamin Bratt",
         "rol": "Ernesto de la Cruz",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -358,8 +358,8 @@
     ],
     "fragmanId": "ByXuk9QqQkk",
     "oyuncular": [
-      { "ad": "Rumi Hiiragi", "rol": "Chihiro", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Miyu Irino", "rol": "Haku", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Rumi Hiiragi", "rol": "Chihiro", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Miyu Irino", "rol": "Haku", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -379,12 +379,12 @@
     ],
     "fragmanId": "CwXOrWvPBPk",
     "oyuncular": [
-      { "ad": "Mike Myers", "rol": "Şrek", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Eddie Murphy", "rol": "Eşek", "resmiSayfa": "wikipedia.org" },
+      { "ad": "Mike Myers", "rol": "Şrek", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Eddie Murphy", "rol": "Eşek", "resmiSayfa": "https://wikipedia.org" },
       {
         "ad": "Cameron Diaz",
         "rol": "Prenses Fiona",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -409,17 +409,17 @@
       {
         "ad": "Craig T. Nelson",
         "rol": "Bob Parr",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Holly Hunter",
         "rol": "Helen Parr",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Samuel L. Jackson",
         "rol": "Frozone",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -443,13 +443,13 @@
       {
         "ad": "Jay Baruchel",
         "rol": "Hıçkıdık",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "Gerard Butler", "rol": "Stoick", "resmiSayfa": "wikipedia.org" },
+      { "ad": "Gerard Butler", "rol": "Stoick", "resmiSayfa": "https://wikipedia.org" },
       {
         "ad": "America Ferrera",
         "rol": "Astrid",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -473,17 +473,17 @@
       {
         "ad": "Shameik Moore",
         "rol": "Miles Morales",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Jake Johnson",
         "rol": "Peter B. Parker",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Hailee Steinfeld",
         "rol": "Gwen Stacy",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -507,13 +507,13 @@
     ],
     "fragmanId": "CGbgaHoapFM",
     "oyuncular": [
-      { "ad": "John Goodman", "rol": "Sulley", "resmiSayfa": "wikipedia.org" },
+      { "ad": "John Goodman", "rol": "Sulley", "resmiSayfa": "https://wikipedia.org" },
       {
         "ad": "Billy Crystal",
         "rol": "Mike Wazowski",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "Steve Buscemi", "rol": "Randall", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Steve Buscemi", "rol": "Randall", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -534,16 +534,16 @@
     ],
     "fragmanId": "PXi3Mv6KMzY",
     "oyuncular": [
-      { "ad": "Jack Black", "rol": "Po", "resmiSayfa": "wikipedia.org" },
+      { "ad": "Jack Black", "rol": "Po", "resmiSayfa": "https://wikipedia.org" },
       {
         "ad": "Dustin Hoffman",
         "rol": "Usta Shifu",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Angelina Jolie",
         "rol": "Tigress",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -569,14 +569,14 @@
       {
         "ad": "Ginnifer Goodwin",
         "rol": "Judy Hopps",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Jason Bateman",
         "rol": "Nick Wilde",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "Idris Elba", "rol": "Şef Bogo", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Idris Elba", "rol": "Şef Bogo", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -601,9 +601,9 @@
       {
         "ad": "Jamie Foxx",
         "rol": "Joe Gardner",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "Tina Fey", "rol": "22", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Tina Fey", "rol": "22", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -623,9 +623,9 @@
     ],
     "fragmanId": "TbQm5doF_Uc",
     "oyuncular": [
-      { "ad": "Kristen Bell", "rol": "Anna", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Idina Menzel", "rol": "Elsa", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Josh Gad", "rol": "Olaf", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Kristen Bell", "rol": "Anna", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Idina Menzel", "rol": "Elsa", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Josh Gad", "rol": "Olaf", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -647,12 +647,12 @@
     ],
     "fragmanId": "zzCZ1W_CUoI",
     "oyuncular": [
-      { "ad": "Steve Carell", "rol": "Gru", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Jason Segel", "rol": "Vector", "resmiSayfa": "wikipedia.org" },
+      { "ad": "Steve Carell", "rol": "Gru", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Jason Segel", "rol": "Vector", "resmiSayfa": "https://wikipedia.org" },
       {
         "ad": "Miranda Cosgrove",
         "rol": "Margo",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -678,12 +678,12 @@
       {
         "ad": "Kelly Macdonald",
         "rol": "Merida",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Emma Thompson",
         "rol": "Kraliçe Elinor",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -710,9 +710,9 @@
       {
         "ad": "Auli'i Cravalho",
         "rol": "Moana",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "Dwayne Johnson", "rol": "Maui", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Dwayne Johnson", "rol": "Maui", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -733,8 +733,8 @@
     ],
     "fragmanId": "iwROgK94zcM",
     "oyuncular": [
-      { "ad": "Chieko Baisho", "rol": "Sophie", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Takuya Kimura", "rol": "Howl", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Chieko Baisho", "rol": "Sophie", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Takuya Kimura", "rol": "Howl", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -760,9 +760,9 @@
       {
         "ad": "Ryan Potter",
         "rol": "Hiro Hamada",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "Scott Adsit", "rol": "Baymax", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Scott Adsit", "rol": "Baymax", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -786,10 +786,10 @@
       {
         "ad": "Jason Schwartzman",
         "rol": "Jesper",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "J.K. Simmons", "rol": "Klaus", "resmiSayfa": "wikipedia.org" },
-      { "ad": "Rashida Jones", "rol": "Alva", "resmiSayfa": "wikipedia.org" }
+      { "ad": "J.K. Simmons", "rol": "Klaus", "resmiSayfa": "https://wikipedia.org" },
+      { "ad": "Rashida Jones", "rol": "Alva", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -812,11 +812,11 @@
     ],
     "fragmanId": "ycoY201RTRo",
     "oyuncular": [
-      { "ad": "Mandy Moore", "rol": "Rapunzel", "resmiSayfa": "wikipedia.org" },
+      { "ad": "Mandy Moore", "rol": "Rapunzel", "resmiSayfa": "https://wikipedia.org" },
       {
         "ad": "Zachary Levi",
         "rol": "Flynn Rider",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -838,13 +838,13 @@
     ],
     "fragmanId": "q4rp3Jeyn0w",
     "oyuncular": [
-      { "ad": "Adam Sandler", "rol": "Drakula", "resmiSayfa": "wikipedia.org" },
+      { "ad": "Adam Sandler", "rol": "Drakula", "resmiSayfa": "https://wikipedia.org" },
       {
         "ad": "Andy Samberg",
         "rol": "Jonathan",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
-      { "ad": "Selena Gomez", "rol": "Mavis", "resmiSayfa": "wikipedia.org" }
+      { "ad": "Selena Gomez", "rol": "Mavis", "resmiSayfa": "https://wikipedia.org" }
     ]
   },
   {
@@ -868,12 +868,12 @@
       {
         "ad": "Jacob Tremblay",
         "rol": "Luka Paguro",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Jack Dylan Grazer",
         "rol": "Alberto Scorfano",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   },
@@ -899,17 +899,17 @@
       {
         "ad": "Antonio Banderas",
         "rol": "Çizmeli Kedi",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Salma Hayek",
         "rol": "Kitty Yumuşakpati",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       },
       {
         "ad": "Harvey Guillén",
         "rol": "Perrito",
-        "resmiSayfa": "wikipedia.org"
+        "resmiSayfa": "https://wikipedia.org"
       }
     ]
   }
