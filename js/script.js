@@ -302,12 +302,37 @@ async function startDetailPage() {
   }
 }
 
+/* güller ile puanlandırma */
+function renderRoses(puan) {
+  const roseContainer = document.getElementById("rose-container");
+  roseContainer.textContent = "";
+
+  const filledCount = Math.round(puan / 20);
+
+  for (let i = 1; i <= 5; i++) {
+    const rose = document.createElement("span");
+    rose.className = "rose";
+    rose.textContent = "🌹";
+
+    if (i <= filledCount) {
+      rose.classList.add("is-filled");
+    }
+
+    roseContainer.append(rose);
+  }
+
+  roseContainer.setAttribute("role","img");
+  roseContainer.setAttribute(
+    "aria-label",
+    "Puan: " + puan + " /100, " + filledCount +" gül"
+  );
+}
+
 function renderFilmDetail(film, allFilmList) {
   document.title = film.baslik + " | Sinemaskop";
 
   const posterFigure = document.querySelector(".film-poster");
   const posterCaption = document.getElementById("poster-caption");
-
 
   const img = document.createElement("img");
   img.src = film.poster;
@@ -324,6 +349,7 @@ function renderFilmDetail(film, allFilmList) {
     " dk · Yönetmen: " +
     film.yonetmen;
   document.getElementById("score-value").textContent = film.puan + " /100";
+  renderRoses(film.puan);
   document.getElementById("film-summary").textContent = film.ozet;
 
   /*sahneleri gösteriyorum*/
