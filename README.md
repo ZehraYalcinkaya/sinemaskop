@@ -1,6 +1,6 @@
 # Sinemaskop
 
-**Canlı site:** GitHub Pages henüz açılmadı. Açılınca adres: https://zehrayalcinkaya.github.io/sinemaskop/  
+**Canlı site:** https://zehrayalcinkaya.github.io/sinemaskop/  
 **GitHub deposu:** https://github.com/ZehraYalcinkaya/sinemaskop
 
 ## Amaç
