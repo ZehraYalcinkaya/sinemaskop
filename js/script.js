@@ -77,7 +77,41 @@ function createFilmCard(film) {
 
   poster.append(img, score);
   link.append(poster, title, meta);
-  card.append(link);
+  const favoriteBtn = document.createElement("button");
+  favoriteBtn.type = "button";
+  favoriteBtn.className = "film-card_favorite";
+
+  const isLiked =
+    isLoggedIn() && getSavedIds(userStorageKey("favorites")).includes(film.id);
+
+  favoriteBtn.textContent = isLiked ? "♥" : "♡";
+  favoriteBtn.setAttribute("aria-pressed", String(isLiked));
+  favoriteBtn.setAttribute(
+    "aria-label",
+    isLiked ? "Favorilerden çıkar" : "Favorilere ekle",
+  );
+
+  favoriteBtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!requireLogin()) return;
+
+    const added = toggleSavedId(userStorageKey("favorites"), film.id);
+    favoriteBtn.textContent = added ? "♥" : "♡";
+    favoriteBtn.setAttribute("aria-pressed", String(added));
+    favoriteBtn.setAttribute(
+      "aria-label",
+      added ? "Favorilerden çıkar" : "Favorilere ekle",
+    );
+
+    if (document.getElementById("favorite-list") && !added) {
+      window.location.reload();
+    }
+  });
+
+  card.append(link, favoriteBtn);
+ 
   return card;
 }
 
@@ -116,6 +150,10 @@ async function startFilmsPage() {
     const tur = params.get("tur");
     if (tur) {
       document.getElementById("genre-select").value = tur;
+    }
+    const q = params.get("q");
+    if (q) {
+      document.getElementById("search-input").value = q;
     }
     applyFilters();
   } catch (error) {
@@ -266,6 +304,16 @@ if (document.getElementById("featured-films")) {
   startHomePage();
 }
 
+const homeSearchForm = document.getElementById("home-search-form");
+
+if (homeSearchForm) {
+  homeSearchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const query = document.getElementById("home-search").value.trim();
+    window.location.href = "films.html?q=" + encodeURIComponent(query);
+  });
+}
+
 /*detay sayfasını başlatıyorum*/
 
 async function startDetailPage() {
@@ -321,10 +369,10 @@ function renderRoses(puan) {
     roseContainer.append(rose);
   }
 
-  roseContainer.setAttribute("role","img");
+  roseContainer.setAttribute("role", "img");
   roseContainer.setAttribute(
     "aria-label",
-    "Puan: " + puan + " /100, " + filledCount +" gül"
+    "Puan: " + puan + " /100, " + filledCount + " gül",
   );
 }
 
